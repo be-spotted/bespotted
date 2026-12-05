@@ -1,0 +1,45 @@
+/* Date and time picker: a calendar and a clock that open under the composer's chip row. */
+.date-time-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-3);
+  padding: var(--bs-space-3);
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-md);
+}
+
+.calendar { display: flex; flex-direction: column; gap: var(--bs-space-1); }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.calendar-title { padding-left: var(--bs-space-1); }
+.calendar-nav { display: flex; }
+
+.calendar-grid { width: 100%; max-width: 336px; border-collapse: collapse; table-layout: fixed; }
+.calendar-grid th { height: 28px; color: var(--bs-text-secondary); font-weight: 600; }
+.calendar-grid td { padding: 0; text-align: center; }
+
+.calendar-day {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  color: var(--bs-text-primary);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.calendar-day.outside { color: var(--bs-text-tertiary); }
+.calendar-day.today { border-color: var(--bs-accent); }
+@media (hover: hover) {
+  .calendar-day:hover:not(:disabled):not(.selected) { background: var(--bs-surface-hover); }
+}
+.calendar-day.selected { border-color: var(--bs-accent); background: var(--bs-accent); color: var(--bs-on-accent); }
+.calendar-day:disabled { color: var(--bs-text-tertiary); opacity: 0.4; cursor: default; }
+
+.calendar-day:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.date-time-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--bs-space-3); }
+.time-input { display: flex; align-items: center; gap: var(--bs-space-1); }
+.md-text-input.time-input-field { width: 56px; padding: 10px 0; text-align: center; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day { transition: none; }
+}

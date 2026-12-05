@@ -1,0 +1,69 @@
+/* Profile photo crop: the shared dialog, wider for the frame. */
+.dialog.crop-dialog { max-width: 560px; }
+.crop-body { display: flex; flex-direction: column; gap: 12px; }
+
+.crop-frame {
+  position: relative;
+  width: 100%;
+  /* On a short screen the dialog scrolls; a squeezed frame would save a stretched crop. */
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--bs-radius-md);
+  background: var(--bs-surface-raised);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.crop-frame:active { cursor: grabbing; }
+
+.crop-frame.avatar {
+  max-width: 360px;
+  align-self: center;
+}
+
+.crop-frame:focus-visible {
+  outline: 2px solid var(--bs-focus);
+  outline-offset: 2px;
+}
+
+.crop-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--bs-radius-md);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+.crop-frame.avatar::after {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.crop-image {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.crop-hint { color: var(--on-surface-variant); }
+
+.crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--on-surface-variant);
+}
+
+.crop-zoom input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  accent-color: var(--bs-accent);
+}
+

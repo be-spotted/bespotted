@@ -1,0 +1,133 @@
+/* Buttons, docs/UI_GUIDELINES.md "Actions": one filled primary (deep purple,
+   white 600 label), outlined and text secondaries, danger only for delete and
+   block, and one disabled look for all of them. */
+.md-button {
+  min-height: 40px;
+  border-radius: var(--bs-radius-pill);
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--bs-accent);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--bs-duration-fast) var(--bs-ease);
+}
+
+.md-button .md-label-large { font: var(--bs-text-button); }
+.md-button-compact { min-height: 36px; padding: 0 12px; }
+.md-button-contained { background: var(--bs-action-primary); color: var(--bs-on-action-primary); }
+.md-button-tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+.md-button-outlined { border: 1px solid var(--bs-border-strong); color: var(--bs-text-primary); }
+.md-button-danger { color: var(--bs-danger); }
+.md-button-outlined.md-button-danger { border-color: var(--bs-danger); }
+.md-button-contained.md-button-danger { background: var(--bs-danger); color: var(--bs-canvas); }
+
+@media (hover: hover) {
+  .md-button:hover:not(:disabled) {
+    background-image: linear-gradient(
+      color-mix(in srgb, currentColor 8%, transparent),
+      color-mix(in srgb, currentColor 8%, transparent)
+    );
+  }
+  .md-button-contained:not(.md-button-danger):hover:not(:disabled) {
+    background-image: none;
+    background-color: var(--bs-action-primary-pressed);
+  }
+}
+
+.md-button-contained:not(.md-button-danger):active:not(:disabled) { background-color: var(--bs-action-primary-pressed); }
+
+/* Disabled: a quiet grey, never a paler version of the button's colour. */
+.md-button:disabled { opacity: 1; color: var(--bs-text-tertiary); }
+.md-button-contained:disabled,
+.md-button-tonal:disabled { background: var(--bs-surface-hover); }
+.md-button-outlined:disabled { border-color: var(--bs-border); }
+
+/* Working: the button keeps its look while its spinner runs. */
+.md-button-contained[aria-busy="true"]:disabled { background: var(--bs-action-primary); color: var(--bs-on-action-primary); }
+
+.md-button .loading-spinner { border-top-color: currentColor; }
+
+/* Switch */
+.md-switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--bs-radius-pill);
+  border: 2px solid var(--bs-border-strong);
+  background: var(--bs-surface);
+  transition: background 150ms ease;
+}
+
+.md-switch-thumb {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bs-text-tertiary);
+  transition: transform 150ms ease, width 150ms ease, height 150ms ease;
+}
+
+.md-switch.on { background: var(--bs-accent); border-color: var(--bs-accent); }
+
+.md-switch.on .md-switch-thumb {
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  transform: translateX(20px);
+  background: var(--bs-on-accent);
+}
+
+/* Outlined text field */
+.md-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.md-text-field-label { color: var(--bs-text-secondary); }
+
+.md-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--bs-radius-md);
+  border: 1px solid var(--bs-border-strong);
+  background: var(--bs-surface);
+  color: var(--bs-text-primary);
+  font-family: inherit;
+  resize: none;
+}
+
+.md-text-input:focus {
+  outline: none;
+  border-color: var(--bs-focus);
+  box-shadow: 0 0 0 1px var(--bs-focus);
+}
+
+.md-text-field.has-error .md-text-input { border-color: var(--bs-danger); }
+.md-text-field.has-error .md-text-field-help { color: var(--bs-danger); }
+.md-text-field-help { color: var(--bs-text-secondary); }
+/* The help text and the length counter share one line; the counter keeps the end. */
+.md-text-field-foot { display: flex; align-items: baseline; gap: var(--bs-space-3); }
+.md-text-field-foot .md-text-field-help { flex: 1; min-width: 0; }
+.md-text-field-counter { flex: none; margin-left: auto; color: var(--bs-text-tertiary); font-variant-numeric: tabular-nums; }
+
+/* One inline error: next to the field or setting it is about. */
+.inline-error { margin: 0; font: var(--bs-text-caption); color: var(--bs-danger); }
+
+/* The smaller pill: follow, empty-state actions, edit profile. */
+.md-button.pill-button { min-height: 36px; padding: 0 var(--bs-space-4); }
+
+
+/* StableLabel: all texts share one cell, so the widest sets the width. */
+.stable-label { display: inline-grid; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.stable-label > span { grid-area: 1 / 1; white-space: nowrap; }
+.stable-label-spare { visibility: hidden; }

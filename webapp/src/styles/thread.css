@@ -1,0 +1,42 @@
+/* ThreadLine.tsx: the reply thread line. One colour, one width and one
+   alignment (the centre of the parent's avatar), in the feed's reply preview
+   and in the open post's replies. Lines are positioned, so rows keep their
+   height. */
+.thread-line {
+  display: block;
+  width: 2px;
+  background: var(--bs-border-strong);
+  pointer-events: none;
+}
+
+/* Feed row: down the post's avatar column, then across the gap to the
+   preview's avatar, which sits in the same column. */
+.post-gutter > .thread-line.down { flex: 1; margin-top: var(--bs-space-1); }
+
+.post-comment > .thread-line.bridge {
+  position: absolute;
+  left: 19px;
+  top: calc(-1 * var(--bs-space-2));
+  height: var(--bs-space-2);
+}
+
+/* Open post: a reply with answers draws the line down from under its 28px
+   avatar (centre 30px from the row edge); each answer, indented 38px, hangs
+   off it by an elbow into its own avatar, and the line ends at the last one. */
+.reply { position: relative; }
+
+.reply > .thread-line { position: absolute; left: 29px; }
+.reply > .thread-line.down { top: calc(16px + 28px + var(--bs-space-1)); bottom: 0; }
+.reply.nested > .thread-line { left: -9px; }
+.reply.nested > .thread-line.through { top: 0; bottom: 0; }
+
+.reply.nested > .thread-line.elbow {
+  top: 0;
+  width: 21px;
+  height: 18px;
+  box-sizing: border-box;
+  background: none;
+  border-left: 2px solid var(--bs-border-strong);
+  border-bottom: 2px solid var(--bs-border-strong);
+  border-bottom-left-radius: var(--bs-radius-md);
+}

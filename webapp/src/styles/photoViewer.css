@@ -1,0 +1,86 @@
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--bs-space-4);
+  box-sizing: border-box;
+  /* Opaque: the post behind must not read through around the photo. */
+  background: #000;
+  cursor: zoom-out;
+  /* The viewer reads swipes, pinches and double taps itself (usePhotoGestures),
+     so the browser must not pan or zoom the page. */
+  touch-action: none;
+}
+
+.photo-viewer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform-origin: center;
+}
+.photo-viewer-image.ready { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-viewer-image { transition: opacity var(--bs-duration-fast) var(--bs-ease); }
+  .photo-viewer-image.settle {
+    transition: opacity var(--bs-duration-fast) var(--bs-ease), transform var(--bs-duration-fast) var(--bs-ease);
+  }
+}
+
+/* Top right, where the thumb reaches, at the 44px target. */
+.photo-viewer .photo-viewer-close {
+  position: absolute;
+  top: var(--bs-space-3);
+  right: var(--bs-space-3);
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.photo-open {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.photo-open:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.profile-cover-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-avatar-open { border: 0; cursor: zoom-in; }
+
+.profile-avatar-open:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.detail-body .media-press { cursor: zoom-in; }
+
+.photo-viewer-position {
+  position: absolute;
+  top: calc(var(--bs-space-3) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: var(--bs-radius-pill);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.photo-viewer .photo-viewer-step {
+  position: absolute;
+  top: calc(50% - 24px);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+}
+.photo-viewer-step.previous { left: var(--bs-space-3); }
+.photo-viewer-step.next { right: var(--bs-space-3); }
+.photo-viewer .photo-viewer-step:disabled { visibility: hidden; }

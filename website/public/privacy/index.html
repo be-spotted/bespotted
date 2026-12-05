@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Polityka prywatności aplikacji Bespotted." />
+    <link rel="canonical" href="https://be-spotted.org/privacy/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-brand-icon />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <title>Polityka prywatności | Bespotted</title>
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Bespotted, strona główna">
+        <img src="/brand-icon.svg" alt="" width="28" height="28" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <nav aria-label="Dokumenty prawne">
+        <a href="/terms/">Regulamin</a>
+        <a href="/account-deletion/">Usuń konto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section shell legal-page">
+        <div class="section-heading">
+          <p class="eyebrow">Wersja 2026-11-06-beta.5, uzupełniona 2026-11-28</p>
+          <h1>Polityka prywatności Bespotted</h1>
+          <p class="lead">
+            Dokument opisuje dane używane w aplikacji mobilnej i webowej,
+            publicznej stronie, API, mediach, moderacji i dobrowolnej analityce.
+          </p>
+        </div>
+
+        <div class="legal-grid">
+          <article>
+            <span class="feature-number">01</span>
+            <h2>Administrator i kontakt</h2>
+            <p>
+              Administratorem usługi jest <strong>Adam Pisarczyk</strong>, osoba
+              fizyczna z Polski, która nie posiada NIP-u. Administrator nie
+              wyznaczył inspektora ochrony danych. Kontakt w sprawach
+              prywatności, wsparcia, skarg, realizacji praw i bezpieczeństwa:
+              <a href="mailto:kontakt@be-spotted.org">kontakt@be-spotted.org</a>.
+              Sprawy ochrony danych prowadzi bezpośrednio Administrator.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">02</span>
+            <h2>Jakie dane przetwarzamy</h2>
+            <ul>
+              <li>konto Clerk/Google, e-mail, identyfikator, sesję i dane bezpieczeństwa;</li>
+              <li>potwierdzenie ukończenia 16 lat, bez daty urodzenia ani dokładnego wieku;</li>
+              <li>profil, relacje, wpisy, odpowiedzi, wybrane miejsce, zdjęcia i filmy;</li>
+              <li>opcjonalną lokalizację do sortowania wpisów w pobliżu;</li>
+              <li>frazę wyszukiwania miejsca oraz, jeśli dostępna, lokalizację używaną jako podpowiedź dla Photon/Komoot;</li>
+              <li>reakcje, zapisy, blokady, zgłoszenia i stan skrzynki aktywności;</li>
+              <li>wiadomości prywatne: treść, czas wysłania, to, kto z kim rozmawia, stan prośby o rozmowę, wpis, z którego napisano wiadomość, czas ostatniego odczytania rozmowy i ustawienie, kto może do Ciebie pisać;</li>
+              <li>token urządzenia do powiadomień push, jeśli je włączysz;</li>
+              <li>wynik automatycznej kontroli zdjęć i filmów oraz, przy blokadzie, skrót pliku bez samego pliku;</li>
+              <li>IP, czas, status żądania, wersję aplikacji i ograniczone logi techniczne;</li>
+              <li>po dobrowolnym opt-in: zagregowane eventy produktu i zredagowane dane błędu, bez surowej treści użytkownika.</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="feature-number">03</span>
+            <h2>Cele i podstawy prawne</h2>
+            <ul>
+              <li>wykonanie umowy (art. 6 ust. 1 lit. b RODO): konto, publikacja, feed, mapa, relacje, eksport, usunięcie i wsparcie;</li>
+              <li>uzasadniony interes (art. 6 ust. 1 lit. f): bezpieczeństwo, ograniczanie nadużyć, moderacja, obrona roszczeń i podstawowe logi techniczne;</li>
+              <li>zgoda (art. 6 ust. 1 lit. a): dobrowolna analityka PostHog, którą można w każdej chwili wycofać;</li>
+              <li>obowiązek prawny (art. 6 ust. 1 lit. c): odpowiedzi uprawnionym organom, zawiadomienie o przestępstwie zagrażającym życiu lub bezpieczeństwu i wymagane rozliczenie incydentu;</li>
+              <li>ochrona żywotnych interesów (art. 6 ust. 1 lit. d): powiadomienie służb ratunkowych przy ostrym zagrożeniu życia.</li>
+            </ul>
+            <p>Lokalizacja urządzenia, media i analityka są opcjonalne. Odmowa analityki nie ogranicza funkcji aplikacji.</p>
+          </article>
+
+          <article>
+            <span class="feature-number">04</span>
+            <h2>Analityka PostHog EU</h2>
+            <p>
+              Analityka jest domyślnie wyłączona i uruchamia się dopiero po
+              zgodzie na urządzeniu. Nie łączymy jej z kontem Clerk. Po zgodzie
+              PostHog ewaluuje też jawnie zdefiniowane feature flags dla anonimowej
+              instalacji. Nie wysyłamy do PostHog treści feedbacku, zgłoszonych
+              wpisów, odpowiedzi lub profili, identyfikatora konta, dokładnej
+              lokalizacji ani adresów mediów. Feedback i zgłoszenia pozostają w
+              chronionej kolejce Bespotted. Wycofanie zgody czyści lokalną kolejkę
+              i resetuje anonimowy identyfikator instalacji.
+            </p>
+            <p>Publiczna strona nie używa PostHog, reklam ani własnych cookies śledzących.</p>
+          </article>
+
+          <article>
+            <span class="feature-number">05</span>
+            <h2>Dostawcy i odbiorcy</h2>
+            <p>
+              Korzystamy z Clerk i Google do logowania, Cloudflare oraz
+              infrastruktury w Polsce do dostarczenia usługi, PostgreSQL do przechowywania danych,
+              PostHog EU po opt-in, OpenFreeMap do map, Photon/Komoot do
+              wyszukiwania miejsc, Expo, Google Firebase lub usługę push Twojej
+              przeglądarki (Google, Mozilla, Apple, Microsoft) do powiadomień po
+              ich włączeniu oraz Proton do poczty. Media przechowujemy w Cloudflare
+              R2 w jurysdykcji EU. Tekst wpisów i odpowiedzi sprawdzają reguły i
+              lokalny model Bielik Guard na naszym serwerze w Polsce. Drugi model,
+              Bielik-11B, działa na komputerze administratora w Polsce. Dostaje
+              przez szyfrowane połączenie sam tekst, bez identyfikatora konta i
+              współrzędnych, i nie zapisuje go. Gdy ten komputer jest wyłączony,
+              wpis sprawdzają tylko pozostałe warstwy. Jeśli włączymy drugi
+              klasyfikator OpenAI, ten sam tekst może trafić do OpenAI bez
+              identyfikatora konta i współrzędnych.
+              Zdjęcia i klatki filmów sprawdza OpenAI Ireland Ltd (sekcja 09).
+            </p>
+            <p>
+              Policja, prokuratura i sądy dostają dane, gdy wymaga tego prawo. Przy
+              ostrym zagrożeniu życia służby ratunkowe (112) mogą dostać dane
+              potrzebne do udzielenia pomocy.
+            </p>
+            <p>Nie sprzedajemy danych i nie używamy reklamy behawioralnej.</p>
+            <p>
+              Jeżeli dostawca przetwarza dane poza EOG, transfer opiera się na
+              decyzji stwierdzającej odpowiedni stopień ochrony albo na
+              standardowych klauzulach umownych stosowanych przez dostawcę.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">06</span>
+            <h2>Retencja i usuwanie</h2>
+            <ul>
+              <li>konto i profil: do usunięcia konta;</li>
+              <li>wpis: po wybranym czasie, od 1 godziny do 31 dni (domyślnie 31 dni), znika z feedu, pozostaje prywatnie u autora do usunięcia lub reaktywacji;</li>
+              <li>nieprzypisane media: zwykle usuwane po około 10 minutach;</li>
+              <li>zdarzenia rate-limit: starsze niż 7 dni są czyszczone przy kolejnej ograniczonej akcji;</li>
+              <li>wiadomość prywatna: do usunięcia jej przez nadawcę albo do usunięcia konta jednej z dwóch osób; kopia zgłoszonej wiadomości zostaje w zgłoszeniu najdłużej do usunięcia konta nadawcy;</li>
+              <li>zgłoszenia, audyt i logi: tylko przez okres potrzebny do obsługi ryzyka, odwołania, obowiązku prawnego lub roszczenia;</li>
+              <li>sprawa po zablokowanym zdjęciu lub filmie, bez pliku: najdłużej do usunięcia konta;</li>
+              <li>wynik kontroli pliku, bez pliku: do 6 godzin w pamięci podręcznej;</li>
+              <li>zaszyfrowane kopie zapasowe bazy i starszych plików: do 30 dni od nowszej kopii, także po usunięciu konta; dłużej tylko przy obowiązku prawnym.</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="feature-number">07</span>
+            <h2>Prawa użytkownika</h2>
+            <p>
+              Możesz żądać dostępu, kopii, sprostowania, usunięcia, ograniczenia,
+              przenoszenia i sprzeciwu oraz wycofać zgodę. Eksport i usunięcie są
+              dostępne w aplikacji. Po odinstalowaniu użyj strony
+              <a href="/account-deletion/">usuwania konta</a>. Skargę można
+              złożyć do Prezesa UODO.
+            </p>
+            <p>
+              Jeśli wpis dotyczy Ciebie, a nie masz konta, użyj strony
+              <a href="/report/">Zgłoś treść</a> albo napisz na adres z sekcji 01.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">08</span>
+            <h2>Bezpieczeństwo i osoby niepełnoletnie</h2>
+            <p>
+              Stosujemy HTTPS, kontrolę dostępu, limity i moderację odpowiednie
+              do ryzyka. Szyfrowane kopie są na dwóch komputerach w Polsce oraz,
+              jako kopia poza domem, w Cloudflare R2 w jurysdykcji EU. Bespotted
+              jest przeznaczone dla osób 16+.
+              Zasady bezpieczeństwa dzieci są dostępne na stronie
+              <a href="/child-safety/">Child Safety</a>.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">09</span>
+            <h2>Automatyczna kontrola zdjęć i filmów</h2>
+            <p>
+              Zanim zapiszemy zdjęcie lub film, także zdjęcie profilowe i tło
+              profilu, sprawdza je automatycznie usługa moderacji OpenAI. Szuka
+              ona treści seksualnych, przemocy i samookaleczeń. Podstawą jest
+              nasz uzasadniony interes: bezpieczeństwo użytkowników i usługi
+              (art. 6 ust. 1 lit. f RODO).
+            </p>
+            <ul>
+              <li>Odbiorca: OpenAI Ireland Ltd, który przetwarza dane w naszym imieniu.</li>
+              <li>Zdjęcie: wysyłamy kopię JPEG, czyli ten sam plik, który byśmy zapisali.</li>
+              <li>Film: wysyłamy miniaturę i cztery zmniejszone klatki. Nie wysyłamy całego filmu ani dźwięku.</li>
+              <li>Obraz może pokazywać osoby lub inne dane osobowe, które są na nim widoczne.</li>
+              <li>Nie wysyłamy identyfikatora konta, e-maila, współrzędnych, opisu, nazwy pliku ani metadanych pliku.</li>
+            </ul>
+            <p>
+              OpenAI podaje, że danych z API nie używa do trenowania modeli i
+              że dla usługi moderacji nie przechowuje ich w logach nadużyć.
+              Ogólne zasady OpenAI dopuszczają jednak przechowywanie danych z API
+              do 30 dni, a dłużej, gdy wymaga tego prawo lub ochrona przed szkodą.
+              OpenAI może przekazywać dane poza EOG, także do USA, na podstawie
+              standardowych klauzul umownych albo decyzji Komisji Europejskiej o
+              odpowiednim stopniu ochrony.
+            </p>
+            <p>
+              Odrzuconego pliku nie zapisujemy. Zapisujemy wtedy sprawę bez
+              pliku: identyfikator konta, rodzaj treści, źródło blokady, skrót
+              pliku, opis zastępczy, status i daty, a po przeglądzie także
+              identyfikator moderatora i jego notatkę. Każde sprawdzenie tworzy
+              też wpis limitu antyspamowego z identyfikatorem konta i czasem.
+            </p>
+            <p>
+              Moderator nie widzi odrzuconego pliku i nie może zatwierdzić go
+              ręcznie. Jeśli blokada jest błędna, dodaj inne zdjęcie lub film
+              albo napisz na <a href="mailto:kontakt@be-spotted.org">kontakt@be-spotted.org</a>.
+              Gdy kontrola nie działa, nie publikujemy zdjęcia ani filmu i
+              prosimy o ponowienie. Wpisy bez zdjęć i filmów nie korzystają z tej
+              usługi.
+            </p>
+            <p>
+              To automatyczny filtr. Może się pomylić i nie gwarantuje, że
+              opublikowana treść jest bezpieczna. W filmie ocenia tylko wybrane
+              klatki, więc krótki fragment między nimi może nie zostać sprawdzony.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">10</span>
+            <h2>Co widzą inni i wpisy anonimowe</h2>
+            <p>
+              Publiczny wpis razem z punktem na mapie widzą także osoby bez konta.
+              Profil, listę publicznych wpisów danej osoby, jej obserwowanych i
+              wyszukiwarkę osób też widzą osoby bez konta. Nie zaznaczaj swojego ani cudzego domu.
+            </p>
+            <p>
+              Nazwa i zdjęcie profilowe konta, którym się logujesz (na przykład
+              Google), stają się publiczną nazwą i zdjęciem Twojego profilu.
+              Zdjęcie kopiujemy na nasz serwer i sprawdzamy jak każde inne
+              zdjęcie profilowe. Przy pierwszym uruchomieniu możesz z niego
+              zrezygnować, a później zmienić lub usunąć je w edycji profilu.
+            </p>
+            <p>
+              Wpis anonimowy ukrywa Twoje imię, avatar i profil przed innymi
+              użytkownikami. Nie jest całkowicie anonimowy: przechowujemy
+              powiązanie wpisu z Twoim kontem do moderacji, obsługi zgłoszeń i
+              wymaganych prawem odpowiedzi organom. Treść wpisu, zdjęcie lub punkt
+              na mapie mogą same Cię zdradzić.
+            </p>
+            <p>
+              Automatyczna kontrola tekstu może odrzucić wpis, wstrzymać go do
+              oceny przez moderatora albo opublikować go i powiadomić moderatora.
+              Wstrzymujemy między innymi treści groźne dla dzieci, groźby i
+              ujawnianie cudzych danych. Gdy wpis wskazuje na ostre zagrożenie
+              życia, wstrzymujemy go i pokazujemy autorowi numery pomocowe. Ostateczną
+              decyzję o wstrzymanym wpisie podejmuje człowiek. Jeśli automatyczna
+              kontrola odrzuci wpis, możesz napisać na adres z sekcji 01, a wpis
+              oceni człowiek.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">11</span>
+            <h2>Informacje o zdrowiu we wpisach</h2>
+            <p>
+              Wpis może mówić o Twoim zdrowiu, na przykład o kryzysie psychicznym.
+              Gdy automatyczna kontrola uzna, że wpis może wskazywać na ryzyko
+              samookaleczenia, powiadamia moderatora i zapisuje sprawę z treścią
+              wpisu i identyfikatorem konta. Wpis o trudnym okresie lub prośbę o
+              pomoc publikujemy, żeby inni mogli odpowiedzieć. Wpis o ostrym
+              zagrożeniu życia wstrzymujemy.
+            </p>
+            <ul>
+              <li>opublikowany wpis: dane, które sam upubliczniłeś (art. 9 ust. 2 lit. e RODO);</li>
+              <li>ostre zagrożenie życia: ochrona żywotnych interesów (art. 6 ust. 1 lit. d i art. 9 ust. 2 lit. c RODO).</li>
+            </ul>
+            <p>
+              Tych spraw używamy tylko do bezpieczeństwa. Nie tworzymy z nich
+              profilu, nie pokazujemy ich innym użytkownikom i nie wysyłamy do
+              analityki. Widzi je tylko moderator. Usuwamy je, gdy nie są już
+              potrzebne do ochrony życia, obowiązku prawnego lub roszczenia, a
+              najpóźniej przy usunięciu konta.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">12</span>
+            <h2>Wiadomości prywatne</h2>
+            <p>
+              Jeśli piszesz do innej osoby, przechowujemy treść wiadomości, czas
+              wysłania, to, kto z kim rozmawia, czy prośba o rozmowę została
+              przyjęta lub odrzucona, wpis, z którego napisano wiadomość, oraz
+              czas ostatniego odczytania rozmowy. Przechowujemy też Twoje
+              ustawienie, kto może do Ciebie pisać. Poza zgłoszeniem wiadomość
+              widzą tylko dwie osoby w rozmowie. Nie czytamy wiadomości, chyba
+              że ktoś je zgłosi, i nie sprawdzamy ich automatycznie.
+            </p>
+            <p>
+              Jeśli zgłosisz otrzymaną wiadomość, jej kopia trafia do moderatora
+              razem ze zgłoszeniem, żeby mógł je rozpatrzyć. Swoją wiadomość
+              możesz usunąć: znika wtedy u obu osób. Usunięcie konta usuwa
+              wszystkie Twoje rozmowy razem z wiadomościami obu osób, także u
+              drugiej osoby. Kopia zgłoszonej wiadomości zostaje w zgłoszeniu
+              najdłużej do usunięcia konta nadawcy. Eksport danych zawiera listę
+              Twoich rozmów i wiadomości, które napisałeś.
+            </p>
+            <p>
+              Podstawa prawna: wykonanie umowy o korzystanie z serwisu (art. 6
+              ust. 1 lit. b RODO), a przy zgłoszeniach nasz prawnie uzasadniony
+              interes w bezpieczeństwie serwisu (art. 6 ust. 1 lit. f RODO).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="english" class="english shell legal-english" lang="en">
+        <p class="eyebrow">Version 2026-11-06-beta.5, supplemented 2026-11-28</p>
+        <h2>Bespotted Privacy Policy</h2>
+        <p>
+          The controller is <strong>Adam Pisarczyk</strong>, a natural person in
+          Poland who does not hold a Polish tax identification number (NIP).
+          No data protection officer has been appointed. Privacy, rights,
+          support, complaints and safety contact:
+          <a href="mailto:kontakt@be-spotted.org">kontakt@be-spotted.org</a>.
+        </p>
+        <p>
+          We process Clerk/Google account and security data, profile data,
+          relationships, posts, replies, deliberately selected places, optional
+          a 16+ confirmation (not a birth date or exact age), media and live
+          location, place-search queries and optional location bias,
+          interactions, reports, a device push token if you turn push on, IP and limited
+          technical logs. This is used to provide the service, show nearby
+          content, moderate UGC, prevent abuse, secure the service, handle
+          requests and meet legal duties.
+        </p>
+        <p>
+          The legal bases are performance of the service contract for account
+          and product functions, legitimate interests for security, abuse
+          prevention, moderation and legal claims, consent for optional PostHog
+          analytics, legal obligations where applicable (including reporting a
+          crime that threatens life or safety), and vital interests when we alert
+          emergency services about an acute risk to life. Police, prosecutors and
+          courts receive data where the law requires it, and emergency services
+          (112) may receive the data needed to help in an acute risk to life.
+        </p>
+        <p>
+          PostHog EU analytics is off by default and starts only after a
+          device-level opt-in. It is not linked to the Clerk account. After opt-in,
+          PostHog also evaluates explicitly defined feature flags for the anonymous
+          installation. We do not send PostHog feedback text, reported post,
+          reply or profile content, account identifiers, exact coordinates, or
+          media URLs. Feedback and reports remain in Bespotted's protected queue.
+          Withdrawal clears local queues and resets the anonymous installation identity. The
+          public website has no PostHog, advertising or first-party tracking cookies.
+        </p>
+        <p>
+          Processors include Clerk/Google, Cloudflare and Polish infrastructure,
+          PostgreSQL, Cloudflare R2 in the EU jurisdiction for media, optional PostHog EU,
+          OpenFreeMap, Photon/Komoot, Expo, Google Firebase or your browser's push service
+          (Google, Mozilla, Apple, Microsoft) after you turn push on,
+          Proton for email, OpenAI Ireland Ltd for photo and video checks and, only
+          if enabled, OpenAI text moderation. Rules and the local Bielik Guard
+          model check post and reply text on our server in Poland. A second model,
+          Bielik-11B, runs on the administrator's computer in Poland. It gets only
+          the text over an encrypted connection, without the account ID or
+          coordinates, and does not store it. When that computer is off, the
+          other layers check the post alone. We do not sell data or use behavioral
+          ads. Where a provider processes data outside the EEA, the transfer
+          relies on an adequacy decision or the provider's standard contractual clauses.
+        </p>
+        <p>
+          Accounts are kept until deletion. Posts expire from public feeds after
+          the chosen time, 1 hour to 31 days (31 days by default), but remain in the author's private profile until
+          deletion or reactivation. Orphan media is normally deleted after about
+          10 minutes. Safety/audit records are kept only as needed for risk,
+          appeals, legal duties or claims. A case for a blocked photo or video,
+          without the file, is kept at most until the account is deleted. A check
+          result, without the file, stays in cache for up to 6 hours. Encrypted backups of the
+          database and older files are kept for up to 30 days from a newer backup, also after
+          account deletion, and longer only under a legal duty. Encrypted backups are on two computers in
+          Poland and, as an off-site copy, in Cloudflare R2 in the EU jurisdiction.
+        </p>
+        <p>
+          A public post and its map point are visible to people without an account.
+          A person's profile, public post list, the people they follow and people
+          search are visible without an account too. Do not
+          mark your own or anyone else's home. The name and profile photo of the
+          account you sign in with (for example Google) become your public profile
+          name and photo. We copy the photo to our server and check it like any other
+          profile photo. You can opt out on first start, and later change or remove
+          it when editing your profile. An anonymous post hides your name,
+          avatar and profile from other users. It is not fully anonymous: we keep the
+          link to your account for moderation, report handling and legally required
+          answers to authorities. The text, photo or map point can still identify you.
+        </p>
+        <p>
+          Automatic text checks can reject a post, hold it for a moderator, or
+          publish it and alert a moderator. We hold, among others, content that
+          endangers children, threats and exposure of someone's personal data. When
+          a post points to an acute risk to life, we hold it and show the author
+          helpline numbers. A person makes the final decision on a held post. If an
+          automated check rejects a post, email us and a person will review it.
+        </p>
+        <p>
+          A post can say something about your health, for example a mental health
+          crisis. When an automated check reads a possible self-harm risk, it alerts
+          a moderator and stores a case with the post text and account ID. A post
+          about a hard time or asking for help is published so others can answer; a
+          post about an acute risk to life is held. The legal basis is data you made
+          public yourself for a published post (Article 9(2)(e) GDPR) and vital
+          interests for an acute risk to life (Articles 6(1)(d) and 9(2)(c) GDPR).
+          These cases are used only for safety, are not used for profiling, are not
+          shown to other users or sent to analytics, and only a moderator sees them.
+          We delete them when they are no longer needed to protect life, meet a legal
+          duty or handle a claim, and at the latest when the account is deleted.
+        </p>
+        <p>
+          If a post is about you and you have no account, use
+          <a href="/report/#english">the report page</a> or email us.
+        </p>
+        <p>
+          You may request access, copy, correction, deletion, restriction,
+          portability or objection and withdraw consent. Use in-app export and
+          deletion or <a href="/account-deletion/#english">the web deletion path</a>.
+          Bespotted is for people aged 16 and over.
+        </p>
+        <h3>Automatic photo and video checks</h3>
+        <p>
+          Before we store a photo or video, including a profile photo and profile
+          cover, OpenAI's moderation service checks it automatically for sexual
+          content, violence and self-harm. Our legal basis is legitimate interest:
+          the safety of users and the service (Article 6(1)(f) GDPR). The recipient
+          is OpenAI Ireland Ltd, which processes the data on our behalf.
+        </p>
+        <p>
+          For a photo we send a JPEG copy, the same file we would store. For a
+          video we send the thumbnail and four downscaled frames, not the whole
+          video and not the audio. The image can show people or other personal
+          data visible in it. We do not send your account ID, e-mail, coordinates,
+          caption, file name or file metadata.
+        </p>
+        <p>
+          OpenAI states that it does not use API data to train its models and that
+          data sent to its moderation service is not kept in abuse monitoring logs.
+          OpenAI's general rules still allow API data to be kept for up to 30 days,
+          and longer where the law or protection from harm requires it. OpenAI may
+          transfer data outside the EEA, including to the USA, under standard
+          contractual clauses or a European Commission adequacy decision.
+        </p>
+        <p>
+          We do not store a rejected file. We keep a case without the file: account
+          ID, kind of content, source of the block, file hash, a placeholder,
+          status and dates, and after review the moderator ID and note. Each check
+          also creates an anti-spam limit entry with the account ID and time.
+        </p>
+        <p>
+          A moderator cannot see a rejected file or approve it manually. If a block
+          is wrong, add a different photo or video or write to
+          <a href="mailto:kontakt@be-spotted.org">kontakt@be-spotted.org</a>. If the check is
+          unavailable, we do not publish the photo or video and ask you to try
+          again. Posts without photos or videos do not use this service.
+        </p>
+        <p>
+          This is an automatic filter. It can make mistakes and does not guarantee
+          that published content is safe. For a video it judges only selected
+          frames, so a short part between them may not be checked.
+        </p>
+        <h3>Private messages</h3>
+        <p>
+          When you write to another person, we store the message text, the time
+          it was sent, who talks to whom, whether the message request was
+          accepted or declined, the post a message was written from, and when
+          the conversation was last read. We also store your setting for who may
+          message you. Apart from a report, only the two people in the
+          conversation see a message. We do not read messages unless one is
+          reported, and we do not check them automatically. If you report a
+          message you received, a copy of it goes to the moderator with the
+          report, so it can be reviewed. You can delete your own message: it then
+          disappears for both people. Deleting your account deletes all your
+          conversations, including the other person's messages, for both people.
+          The data export holds the list of your conversations and the messages
+          you wrote. We keep a message until its sender deletes it or one of the
+          two accounts is deleted. A reported message's copy stays with the
+          report at most until the sender's account is deleted. Legal basis: performance of the
+          contract for using the service (Article 6(1)(b) GDPR) and, for reports,
+          our legitimate interest in keeping the service safe (Article 6(1)(f)
+          GDPR).
+        </p>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <p>
+        <a href="/">Strona główna</a> · <a href="/terms/">Regulamin</a> ·
+        <a href="/child-safety/">Bezpieczeństwo dzieci</a> ·
+        <a href="mailto:kontakt@be-spotted.org">Kontakt</a>
+      </p>
+      <p>© 2026 Bespotted. Wersja przedpremierowa.</p>
+    </footer>
+  </body>
+</html>

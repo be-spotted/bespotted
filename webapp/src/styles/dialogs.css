@@ -1,0 +1,135 @@
+/* Dialogs: one family, docs/UI_GUIDELINES.md "Dialogs and toasts". Built by
+   ui/Dialog.tsx only. */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--bs-space-4);
+  background: var(--bs-scrim);
+}
+
+.dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-3);
+  padding: var(--bs-space-5) var(--bs-space-5) var(--bs-space-4);
+  border-radius: var(--bs-radius-sheet);
+  border: 1px solid var(--bs-border);
+  background: var(--bs-surface-raised);
+  color: var(--bs-text-primary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+.dialog:focus { outline: none; }
+.dialog-title { margin: 0; font: var(--bs-text-title); }
+.dialog-body { display: flex; flex-direction: column; gap: var(--bs-space-3); }
+.dialog-text { margin: 0; font: var(--bs-text-body); color: var(--bs-text-secondary); }
+.dialog-note,
+.dialog-legal { margin: 0; font: var(--bs-text-caption); color: var(--bs-text-tertiary); }
+.dialog-legal a { color: var(--bs-text-secondary); text-decoration: underline; }
+@media (hover: hover) {
+  .dialog-legal a:hover { color: var(--bs-text-primary); }
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--bs-space-2);
+}
+
+.dialog-actions.equal > .md-button { flex: 1 1 0; }
+
+/* More than one choice (a report reason): ListRow rows, edge to edge. */
+.dialog-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--bs-space-5));
+  border-top: 1px solid var(--bs-border);
+}
+
+.dialog-list .list-row-open { padding-left: var(--bs-space-5); align-items: center; }
+/* A reason is read in full, so it wraps instead of losing its end; it is a
+   choice, not a heading, so it keeps the settings row weight. */
+.dialog-list .list-row-title { white-space: normal; overflow: visible; font-weight: 500; }
+
+.dialog-row { display: flex; align-items: center; gap: var(--bs-space-3); }
+.dialog-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dialog-row-title { flex: 1; font: var(--bs-text-body); font-weight: 600; }
+
+/* Phone: the same dialog as a sheet on the bottom edge, in thumb reach. */
+@media (max-width: 899px) {
+  .dialog-backdrop { align-items: flex-end; padding: 0; }
+  .dialog-backdrop > .dialog {
+    max-width: none;
+    max-height: 92dvh;
+    padding-bottom: calc(var(--bs-space-4) + env(safe-area-inset-bottom));
+    border-radius: var(--bs-radius-sheet) var(--bs-radius-sheet) 0 0;
+    border-bottom: 0;
+  }
+}
+
+/* The docked card (first visit): no scrim, the page stays usable. Phone: the
+   dialog's bottom sheet, over the post cards and in thumb reach, so the map
+   and its top buttons stay clear. Wide: the map's bottom left. */
+.dialog.docked {
+  position: fixed;
+  z-index: 1500;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  max-height: 70dvh;
+  gap: var(--bs-space-2);
+  padding: var(--bs-space-4) var(--bs-space-4) calc(var(--bs-space-4) + env(safe-area-inset-bottom));
+  border-radius: var(--bs-radius-sheet) var(--bs-radius-sheet) 0 0;
+  border-bottom: 0;
+}
+
+.dialog.docked .dialog-title { font: var(--bs-text-section); }
+
+@media (min-width: 900px) {
+  .dialog.docked {
+    right: auto;
+    bottom: var(--bs-space-4);
+    left: calc(var(--bs-rail-width) + var(--bs-space-4));
+    /* Wide enough for both choices side by side in either language. */
+    width: 420px;
+    padding: var(--bs-space-5) var(--bs-space-5) var(--bs-space-4);
+    border-radius: var(--bs-radius-sheet);
+    border-bottom: 1px solid var(--bs-border);
+  }
+}
+
+/* It steps aside for whatever the person opens and comes back after: search,
+   a dialog and, on a phone, a panel or the composer. The map buttons that
+   ride the cards would sit half under it on a phone, so they wait for it. */
+.map-screen:has(.search-suggestion-panel, .search-section.phone) .dialog.docked,
+.map-screen:not(.wide):has(.sheet-layer, .composer-sheet) .dialog.docked,
+body:has(.dialog-backdrop) .dialog.docked { display: none; }
+.map-screen:not(.wide):has(.dialog.docked) .map-fab-stack,
+.map-screen:not(.wide):has(.dialog.docked) .map-add-fab { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-backdrop { animation: dialog-fade 180ms var(--bs-ease) both; }
+  .dialog-backdrop > .dialog,
+  .dialog.docked.arriving { animation: dialog-rise 180ms var(--bs-ease) both; }
+}
+
+@keyframes dialog-fade {
+  from { opacity: 0; }
+}
+
+@keyframes dialog-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}

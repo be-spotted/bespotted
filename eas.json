@@ -1,0 +1,18 @@
+{
+  "cli": {
+    "version": "21.0.1",
+    "requireCommit": true,
+    "appVersionSource": "local"
+  },
+  "build": {
+    "ios-production": {
+      "distribution": "store",
+      "channel": "production",
+      "environment": "production",
+      "env": {
+        "BESPOTTED_PRODUCTION_RELEASE": "1",
+        "BESPOTTED_QA_RELEASE": "0"
+      }
+    }
+  }
+}

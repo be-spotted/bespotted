@@ -1,0 +1,13 @@
+title = "Bespotted secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Clerk publishable keys are intentionally public client configuration"
+regexTarget = "match"
+regexes = ['''EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY''']
+paths = ['''^(\.env\.example|scripts/publish-ota-update\.mjs)$''']

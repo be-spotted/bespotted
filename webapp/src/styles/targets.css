@@ -1,0 +1,45 @@
+/* Touch targets, docs/UI_GUIDELINES.md "Actions". */
+/* Every control reaches the 44px target at every width (docs/UI_GUIDELINES.md
+   "Actions"): a control drawn smaller grows only its hit area, centred on it,
+   so nothing changes how it looks. Inline links in text are exempt. The map
+   sources button is already positioned by maplibre. */
+.md-button,
+button.author-avatar,
+.topic-pill,
+.map-screen:not(.wide) .maplibregl-ctrl-compass { position: relative; }
+
+.md-button::after,
+button.author-avatar::after,
+.topic-pill::after,
+.map-screen:not(.wide) .maplibregl-ctrl-compass::after,
+.map-screen .maplibregl-ctrl-attrib-button::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc((100% - var(--bs-target-min)) / 2));
+  bottom: min(0px, calc((100% - var(--bs-target-min)) / 2));
+  left: min(0px, calc((100% - var(--bs-target-min)) / 2));
+  right: min(0px, calc((100% - var(--bs-target-min)) / 2));
+}
+
+/* Below 900px the compass is alone in its group, so the group may let its
+   hit area out; wide, the stacked zoom and compass buttons take the 32px
+   size a mouse needs. */
+.map-screen:not(.wide) .maplibregl-ctrl-group { overflow: visible; }
+.map-screen:not(.wide) .maplibregl-ctrl-group button { border-radius: var(--bs-radius-md); }
+.map-screen.wide .maplibregl-ctrl-group button { width: 32px; height: 32px; }
+
+/* The legal links under a dialog are a line of their own, not links in a
+   sentence, so on touch they get the full target height. A little room above
+   and below keeps their hit areas off the text and the controls around them. */
+@media (pointer: coarse) {
+  .dialog-legal { margin-block: var(--bs-space-1); }
+  .dialog-legal a { position: relative; }
+  .dialog-legal a::after {
+    content: "";
+    position: absolute;
+    top: min(0px, calc((100% - var(--bs-target-min)) / 2));
+    bottom: min(0px, calc((100% - var(--bs-target-min)) / 2));
+    left: -4px;
+    right: -4px;
+  }
+}

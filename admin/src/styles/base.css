@@ -1,0 +1,62 @@
+/* The panel's colors, type and spacing come from the web app's tokens
+   (webapp/src/styles/tokens.css, imported in main.tsx). The boot script in
+   index.html sets html[data-theme] to "oled" (the app's black theme) or to
+   "light" when the system asks for light, before the first paint.
+   Panel-only roles below are built from those tokens. */
+:root {
+  color-scheme: dark;
+  --panel-max: 1280px;
+  --panel-gutter: var(--bs-space-5);
+  --panel-bar-height: 56px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+  --zebra: color-mix(in srgb, var(--bs-surface-hover) 45%, transparent);
+  --chart-accounts: var(--bs-accent);
+  --chart-active: var(--bs-park);
+  --chart-posts: var(--bs-meetup-strong);
+  --chart-replies: var(--bs-like);
+  --chart-unanswered: var(--bs-text-tertiary);
+  --chart-grid: var(--bs-border-strong);
+  --up: var(--bs-park);
+  --down: var(--bs-danger);
+}
+html[data-theme="light"] { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bs-canvas);
+  color: var(--bs-text-primary);
+  font: var(--bs-text-body);
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font: var(--bs-text-title); letter-spacing: -0.2px; }
+h2 { font: var(--bs-text-section); }
+h3 { font: var(--bs-text-label); font-size: 14px; }
+a { color: var(--bs-accent); text-underline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.muted { color: var(--bs-text-secondary); }
+.small { font: var(--bs-text-caption); }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.error { color: var(--bs-danger); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.stack { display: flex; flex-direction: column; gap: var(--bs-space-3); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--bs-space-5); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bs-space-2); }
+
+@media (max-width: 720px) {
+  :root { --panel-gutter: var(--bs-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

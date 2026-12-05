@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://be-spotted.org/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://be-spotted.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://be-spotted.org/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://be-spotted.org/" />
+  </url>
+  <url>
+    <loc>https://be-spotted.org/en/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://be-spotted.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://be-spotted.org/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://be-spotted.org/" />
+  </url>
+  <url>
+    <loc>https://be-spotted.org/account-deletion/</loc>
+    <lastmod>2026-11-06</lastmod>
+  </url>
+  <url>
+    <loc>https://be-spotted.org/child-safety/</loc>
+    <lastmod>2026-11-06</lastmod>
+  </url>
+  <url>
+    <loc>https://be-spotted.org/privacy/</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://be-spotted.org/terms/</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://be-spotted.org/support/</loc>
+    <lastmod>2026-11-06</lastmod>
+  </url>
+  <url>
+    <loc>https://be-spotted.org/report/</loc>
+    <lastmod>2026-11-06</lastmod>
+  </url>
+</urlset>

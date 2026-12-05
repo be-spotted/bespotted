@@ -1,0 +1,29 @@
+/* CountBadge.tsx: the one count badge. 18px tall, at least as wide, 11px
+   bold digits, a 2px ring in the colour of the surface under it so it reads
+   apart from a picture. `on-corner` hangs it on a round control's top-right
+   edge, mostly outside the circle, without moving or resizing the control. */
+.count-badge {
+  --count-badge-ring: var(--bs-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border: 2px solid var(--count-badge-ring);
+  border-radius: var(--bs-radius-pill);
+  background: var(--bs-accent);
+  color: var(--bs-on-accent);
+  font: 700 11px/1 var(--bs-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.count-badge.on-corner {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 1;
+}

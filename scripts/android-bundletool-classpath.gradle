@@ -1,0 +1,8 @@
+gradle.projectsEvaluated {
+  def root = gradle.rootProject
+  root.tasks.register("bespottedBundletoolClasspath") {
+    doLast {
+      println("BESPOTTED_BUNDLETOOL_CLASSPATH=" + root.buildscript.configurations.classpath.asPath)
+    }
+  }
+}

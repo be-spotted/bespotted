@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.bespotted.mobile",
+      "sha256_cert_fingerprints": [
+        "8E:9C:F8:6A:1B:97:A4:AA:D4:AB:30:22:0B:32:1A:CD:16:D1:70:B1:70:1E:B5:BF:CA:A9:F6:44:FF:CA:95:72",
+        "67:AD:CA:81:70:76:2C:AC:59:9F:9C:98:B0:C6:43:16:C8:5E:CE:C7:3A:84:35:5B:1A:40:A6:FB:FD:95:4E:D3",
+        "EE:34:E0:E0:40:A6:46:EA:58:C4:DF:1F:B2:C7:39:10:99:FF:E2:61:73:3B:19:59:16:A3:3A:50:68:3C:EA:DE"
+      ]
+    }
+  }
+]

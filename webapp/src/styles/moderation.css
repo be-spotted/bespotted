@@ -1,0 +1,85 @@
+/* FeedbackNote.tsx: the feedback form, a small note hung on the avatar or the
+   rail item. It lies on the map, so it has the account menu's shadow. */
+.feedback-note {
+  position: fixed;
+  z-index: 1050;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 16px));
+  padding: var(--bs-space-2) var(--bs-space-2) var(--bs-space-2) var(--bs-space-4);
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-lg);
+  background: var(--bs-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.feedback-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--bs-text-label);
+  color: var(--bs-text-secondary);
+}
+.feedback-note-head .icon-button { width: 36px; height: 36px; }
+
+.feedback-note-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 66px;
+  max-height: 180px;
+  padding: var(--bs-space-1) var(--bs-space-2) 0 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: var(--bs-text-primary);
+  /* 16px, so iOS does not zoom the page when the field takes focus. */
+  font: 400 16px/22px var(--bs-font);
+}
+.feedback-note-field::placeholder { color: var(--bs-text-tertiary); }
+
+.feedback-note-status {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bs-space-2);
+  padding: var(--bs-space-1) var(--bs-space-2) 0 0;
+  font: var(--bs-text-caption);
+  color: var(--bs-danger);
+}
+.feedback-note-counter { margin-left: auto; color: var(--bs-text-secondary); }
+
+.feedback-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bs-space-2);
+  margin-top: var(--bs-space-2);
+}
+
+/* FeedbackThanks.tsx: the thanks next to the control the note hung on. */
+.feedback-thanks {
+  position: fixed;
+  z-index: 1050;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  padding: 0 var(--bs-space-4) 0 var(--bs-space-3);
+  border: 1px solid var(--bs-border-strong);
+  border-radius: var(--bs-radius-pill);
+  background: var(--bs-surface-raised);
+  color: var(--bs-text-primary);
+  font: var(--bs-text-label);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.feedback-thanks svg { color: var(--bs-park); }
+
+/* Marks a shadowbanned author's post or reply; the API sends that flag only
+   to accounts that can see shadowbanned content. */
+.moderation-chip {
+  padding: 2px 10px;
+  border-radius: var(--bs-radius-sm);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}

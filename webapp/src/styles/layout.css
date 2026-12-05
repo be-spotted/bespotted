@@ -1,0 +1,451 @@
+/* Column that hosts search, feed and sheets. Full screen on phones, a
+   docked side panel on the right on wide screens. */
+.app-column {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.app-column > * {
+  pointer-events: auto;
+}
+
+.map-screen.wide .app-column {
+  left: auto;
+  pointer-events: auto;
+}
+
+/* Search */
+.search-section {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-surface {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 0 4px 0 14px;
+  border-radius: var(--bs-radius-pill);
+  background: var(--elevation-2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  color: var(--on-surface-variant);
+}
+
+.map-screen.wide .search-surface {
+  box-shadow: none;
+  border: 1px solid var(--outline-variant);
+}
+
+/* On a phone the pill grows out of the search button in the top right and
+   shrinks back into it. */
+.search-section.phone {
+  --search-button-clip: inset(0 calc(var(--top-actions-width) - 44px) 0 calc(100% - var(--top-actions-width)) round 22px);
+}
+
+.search-section.phone .search-surface {
+  min-height: 44px;
+  padding-left: 4px;
+  animation: search-pill-grow 200ms ease-out;
+}
+
+.search-section.phone.closing .search-surface {
+  pointer-events: none;
+  animation: search-pill-shrink 180ms ease-in forwards;
+}
+
+.search-section.phone .search-suggestion-scroll { max-height: min(50dvh, 372px); }
+
+@keyframes search-pill-grow {
+  from { clip-path: var(--search-button-clip); }
+  to { clip-path: inset(0 round 22px); }
+}
+
+@keyframes search-pill-shrink {
+  from { clip-path: inset(0 round 22px); }
+  to { clip-path: var(--search-button-clip); }
+}
+
+/* 1ms instead of none: the closing pill unmounts on animationend. */
+@media (prefers-reduced-motion: reduce) {
+  .search-section.phone .search-surface,
+  .search-section.phone.closing .search-surface { animation-duration: 1ms; }
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--on-surface);
+  padding: 0 6px;
+}
+
+.search-surface { cursor: text; }
+
+.search-icon-button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .search-icon-button:hover { color: var(--bs-text-primary); }
+}
+
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-input:focus-visible { outline: none; }
+.search-surface:focus-within { box-shadow: 0 0 0 2px var(--bs-focus); }
+.search-input::placeholder { color: var(--on-surface-variant); }
+
+.search-actions {
+  display: flex;
+  align-items: center;
+}
+
+.top-profile-button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .top-profile-button:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+}
+
+/* The fill is a hair short of opaque on purpose: Chrome takes an opaque
+   scroller over the map canvas as covering its whole scrolled height, skips
+   the canvas under the rows hidden below it, and leaves a black block there. */
+.search-suggestion-panel {
+  overflow: hidden;
+  border-radius: var(--bs-radius-md);
+  border: 1px solid var(--bs-border);
+  background: color-mix(in srgb, var(--bs-surface-raised) 99.8%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* While more rows wait below, the last 24px fade out instead of a row being
+   cut mid-line; scrolled to the end, or with nothing to scroll, no fade. */
+@property --search-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes search-fade-out {
+  from { --search-fade: 24px; }
+  to { --search-fade: 0px; }
+}
+.search-suggestion-scroll {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding: var(--bs-space-1) 0;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--search-fade)), transparent);
+  animation: search-fade-out linear both;
+  animation-timeline: scroll(self);
+  animation-range: calc(100% - 24px) 100%;
+}
+
+.search-suggestion-item {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--bs-space-2) var(--bs-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-3);
+  text-align: left;
+  color: var(--bs-text-tertiary);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.search-suggestion-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-surface-hover);
+  color: var(--bs-text-secondary);
+}
+
+.search-suggestion-item.kind-spot .search-suggestion-icon { color: var(--bs-accent); }
+.search-suggestion-item.kind-profile .search-suggestion-icon { color: var(--bs-park); }
+
+.search-suggestion-item.highlighted { background: var(--bs-surface-hover); }
+@media (hover: hover) {
+  .search-suggestion-item:hover { background: var(--bs-surface-hover); }
+}
+.search-suggestion-item.highlighted .search-suggestion-icon { background: var(--bs-border); }
+@media (hover: hover) {
+  .search-suggestion-item:hover .search-suggestion-icon { background: var(--bs-border); }
+}
+
+.search-suggestion-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-suggestion-title { font: 600 15px/20px var(--bs-font); color: var(--bs-text-primary); }
+.search-suggestion-subtitle { font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+.search-suggestion-kind { flex: 0 0 auto; font: var(--bs-text-caption); color: var(--bs-text-tertiary); }
+
+/* One suggestion row tall, so the rows that replace them start in place. */
+.search-suggestion-loading,
+.search-suggestion-empty {
+  min-height: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px var(--bs-space-4);
+  font: var(--bs-text-body);
+  color: var(--bs-text-secondary);
+}
+
+/* Map controls */
+.loading-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.map-fab-stack {
+  position: absolute;
+  right: 14px;
+  bottom: 70px;
+  z-index: 25;
+  transition: bottom 210ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.map-screen.wide .map-fab-stack { bottom: 36px; right: calc(var(--shell-map-panel) + 20px); }
+
+.map-round-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--outline-variant);
+}
+
+.locate-fab {
+  color: var(--bs-text-secondary);
+  transition: color var(--bs-duration-fast) var(--bs-ease);
+}
+
+.locate-fab.is-centered { color: var(--bs-accent); }
+
+.locate-fab.is-away { color: var(--bs-accent); }
+
+.locate-fab.is-away svg { transform: rotate(var(--locate-arrow-angle, 0deg)); }
+
+.locate-fab[aria-busy="true"] svg { animation: locate-pulse 800ms var(--bs-ease) infinite alternate; }
+
+@keyframes locate-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locate-fab[aria-busy="true"] svg { animation: none; opacity: 0.6; }
+}
+
+.map-primary-fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-action-primary);
+  color: var(--bs-on-action-primary);
+  box-shadow: 0 6px 18px rgba(74, 24, 174, 0.45);
+}
+
+.map-add-fab {
+  position: absolute;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 25;
+}
+
+@media (hover: hover) {
+  .map-round-fab:hover { background: var(--bs-surface-hover); }
+  .map-primary-fab:hover { background: var(--bs-action-primary-pressed); }
+}
+
+.maplibregl-ctrl-top-right { top: 78px; }
+
+.map-screen:not(.wide) .maplibregl-ctrl-zoom-in,
+.map-screen:not(.wide) .maplibregl-ctrl-zoom-out { display: none; }
+.map-screen.wide .maplibregl-ctrl-top-right { top: 10px; right: 10px; }
+
+/* Phone on its side: the map above the cards is too short for the compass
+   under the top buttons and the locate row beside each other, so the compass
+   joins the top row, left of search and the avatar, centred on them. */
+@media (max-height: 480px) {
+  .map-screen:not(.wide) .maplibregl-ctrl-top-right {
+    top: calc(10px + (44px - 29px) / 2 - 10px);
+    right: calc(var(--top-actions-width) + 8px);
+  }
+}
+
+/* Map pins */
+.map-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+}
+
+.search-pin { cursor: default; }
+
+.map-pin-label {
+  border-radius: var(--bs-radius-pill);
+  padding: 7px 12px;
+  margin-bottom: 6px;
+  border: 1px solid var(--bs-map-label-line);
+  background: var(--bs-map-label);
+  color: var(--bs-on-map-label);
+  white-space: pre;
+  text-align: center;
+}
+
+.map-pin-head {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.map-pin-stem { width: 3px; height: 9px; background: var(--primary-container); }
+
+.map-pin-point {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: -2px;
+  background: var(--primary-container);
+}
+
+/* Toast (ui/Toast.tsx). One anchor per layout, never on text or a control.
+   Phone: at the bottom, in thumb reach: 12px over the card row, left of "+"
+   and locate; over the list, a post or a panel, above "Mapa", "+" and the
+   reply field. The composer sheet fills the bottom, so there it waits over
+   the map, above the sheet. Wide: the map's bottom right, beside "+" and
+   locate (24px clear), next to the panel that most actions come from, clear
+   of the map sources line. */
+.toast-anchor { display: contents; }
+
+.toast-host {
+  position: absolute;
+  bottom: calc(var(--toast-cards, 0px) + 12px);
+  left: var(--bs-space-4);
+  right: 84px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.map-screen:not(.wide):has(.feed-frame:not(.map-state)) .toast-host,
+.map-screen:not(.wide):has(.feed-frame[inert]) .toast-host {
+  right: var(--bs-space-4);
+  bottom: calc(env(safe-area-inset-bottom) + 88px);
+}
+
+/* Over the phone list the sheet's bottom fade (feed.css) grows while a toast
+   shows, so the toast sits on the sheet's own colour and the lines around it
+   fade out instead of showing half-read words. */
+.map-screen:not(.wide):has(.toast) .feed-frame:not(.docked):not(.map-state) .feed-sheet::after {
+  height: calc(184px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--surface) 24%);
+}
+
+.map-screen.placing:not(.wide) .toast-host {
+  top: calc(env(safe-area-inset-top) + 64px);
+  bottom: auto;
+  right: 56px;
+}
+
+.map-screen.wide .toast-host {
+  bottom: 36px;
+  right: calc(var(--shell-map-panel) + 100px);
+  left: calc(var(--shell-rail) + var(--bs-space-4));
+  justify-content: flex-end;
+}
+
+.toast {
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 400px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  padding: 0 var(--bs-space-2) 0 var(--bs-space-4);
+  border-radius: var(--bs-radius-md);
+  border: 1px solid var(--bs-border-strong);
+  background: var(--bs-surface-raised);
+  color: var(--bs-text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font: var(--bs-text-body);
+}
+
+/* A straight bar inside the padding: an edge drawn on the rounded border bends
+   round the corners and reads as a second toast behind this one. */
+.toast.error::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: 3px;
+  margin: 10px 0 10px -6px;
+  border-radius: var(--bs-radius-pill);
+  background: var(--bs-danger);
+}
+.toast-text { flex: 1; min-width: 0; padding: 10px 0; overflow-wrap: anywhere; }
+.toast:not(:has(.toast-action)) { padding-right: var(--bs-space-4); }
+.toast-action { min-height: 36px; padding: 0 var(--bs-space-3); border-radius: var(--bs-radius-pill); font-weight: 700; color: var(--bs-accent); }
+@media (hover: hover) {
+  .toast-action:hover { background: var(--bs-surface-hover); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: dialog-rise 180ms var(--bs-ease) both; }
+}

@@ -1,0 +1,160 @@
+/* Some system fonts carry outline glyphs for emoji and win over the colour
+   font. This face claims only the emoji code points, so digits and
+   punctuation stay in the text font. */
+@font-face {
+  font-family: "Bespotted Emoji";
+  src: local("Apple Color Emoji"), local("Segoe UI Emoji"), local("Noto Color Emoji"), local("Twemoji Mozilla");
+  unicode-range: U+1F000-1FAFF, U+1FB00-1FBFF, U+FE0F, U+200D, U+20E3, U+E0020-E007F, U+231A-231B,
+    U+23E9-23F3, U+25FD-25FE, U+2614-2615, U+2648-2653, U+267F, U+2693, U+26A1, U+26AA-26AB,
+    U+26BD-26BE, U+26C4-26C5, U+26CE, U+26D4, U+26EA, U+26F2-26F3, U+26F5, U+26FA, U+26FD, U+2705,
+    U+270A-270B, U+2728, U+274C, U+274E, U+2753-2755, U+2757, U+2764, U+2795-2797, U+27B0, U+27BF,
+    U+2B1B-2B1C, U+2B50, U+2B55;
+}
+
+/* Semantic design tokens, see docs/UI_GUIDELINES.md "Web tokens".
+   The --bs- prefix keeps them apart from the MD3 roles set by app/theme.tsx.
+   Theme blocks key on html[data-theme], which AppTheme sets. */
+:root {
+  --bs-space-1: 4px;
+  --bs-space-2: 8px;
+  --bs-space-3: 12px;
+  --bs-space-4: 16px;
+  --bs-space-5: 24px;
+  --bs-space-6: 32px;
+  --bs-space-7: 48px;
+  --bs-space-8: 64px;
+
+  --bs-radius-sm: 8px;
+  --bs-radius-md: 12px;
+  --bs-radius-lg: 16px;
+  --bs-radius-sheet: 20px;
+  --bs-radius-pill: 999px;
+
+  --bs-map-card: #f5f5f7;
+  --bs-on-map-card: #16161d;
+  --bs-map-card-line: #dcdce4;
+  --bs-map-note-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  /* Place names, hints and the sources button on the map: glass in the map's
+     tone, dark here and the light set on a light map (html[data-map-tone]). */
+  --bs-map-label: rgba(19, 19, 27, 0.92);
+  --bs-on-map-label: #ecebf7;
+  --bs-map-label-line: #3a3a48;
+  --bs-map-label-light: rgba(255, 255, 255, 0.92);
+  --bs-on-map-label-light: #252333;
+  --bs-map-label-line-light: #cac7d5;
+  --bs-font: "Bespotted Emoji", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-text-title: 800 20px/24px var(--bs-font);
+  --bs-text-section: 700 17px/22px var(--bs-font);
+  --bs-text-nav: 400 12px/16px var(--bs-font);
+  --bs-text-body: 400 15px/20px var(--bs-font);
+  --bs-text-lead: 400 17px/24px var(--bs-font);
+  --bs-text-label: 600 13px/16px var(--bs-font);
+  --bs-text-caption: 400 13px/16px var(--bs-font);
+  --bs-text-button: 600 15px/20px var(--bs-font);
+
+  /* One focus ring for every control. --bs-focus is set per theme on the
+     same element, so the ring follows the theme. */
+  --bs-focus-ring: 2px solid var(--bs-focus);
+
+  --bs-duration-fast: 140ms;
+  --bs-duration-base: 220ms;
+  --bs-duration-slow: 320ms;
+  --bs-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --bs-rail-width: 108px;
+  --bs-panel-width: 440px;
+  --bs-target-min: 44px;
+}
+
+:root,
+html[data-theme="oled"] {
+  --bs-canvas: #000000;
+  --bs-surface: #0a0a0f;
+  --bs-surface-raised: #13131b;
+  --bs-surface-hover: #1a1a24;
+  --bs-nav-current: #13131b;
+  --bs-glass: rgba(19, 19, 27, 0.92);
+  --bs-scrim: rgba(0, 0, 0, 0.6);
+  --bs-border: #22222e;
+  --bs-border-strong: #3a3a48;
+  --bs-panel-edge: transparent;
+  --bs-text-primary: #ecebf7;
+  --bs-text-secondary: #9a9cb5;
+  --bs-text-tertiary: #8385a3;
+  --bs-accent: #b39fef;
+  --bs-on-accent: #120b2b;
+  --bs-focus: #b39fef;
+  --bs-action-primary: #4a18ae;
+  --bs-action-primary-pressed: #3b1390;
+  --bs-on-action-primary: #ffffff;
+  --bs-meetup: #f2b866;
+  --bs-on-meetup: #2a1a00;
+  --bs-meetup-strong: #f2b866;
+  --bs-park: #7fc79b;
+  --bs-like: #f4718f;
+  --bs-danger: #ffb4ab;
+}
+
+html[data-theme="dark"] {
+  --bs-canvas: #20243a;
+  --bs-surface: #262b44;
+  --bs-surface-raised: #2f3654;
+  --bs-surface-hover: #394160;
+  --bs-nav-current: #2f3654;
+  --bs-glass: rgba(47, 54, 84, 0.92);
+  --bs-scrim: rgba(10, 12, 24, 0.6);
+  --bs-border: #444b6a;
+  --bs-border-strong: #5e5b70;
+  --bs-panel-edge: #6c76a6;
+  --bs-text-primary: #f0eff8;
+  --bs-text-secondary: #c3c1d4;
+  --bs-text-tertiary: #b2afc5;
+  --bs-accent: #b39fef;
+  --bs-on-accent: #120b2b;
+  --bs-focus: #b39fef;
+  --bs-action-primary: #4a18ae;
+  --bs-action-primary-pressed: #3b1390;
+  --bs-on-action-primary: #ffffff;
+  --bs-meetup: #f2b866;
+  --bs-on-meetup: #2a1a00;
+  --bs-meetup-strong: #f2b866;
+  --bs-park: #8fd3a8;
+  --bs-like: #f9a0b5;
+  --bs-danger: #ffb4ab;
+}
+
+html[data-theme="light"] {
+  --bs-canvas: #f9f7fc;
+  --bs-surface: #f3f0fa;
+  --bs-surface-raised: #ffffff;
+  --bs-surface-hover: #eeeaf8;
+  --bs-nav-current: #dcd1f5;
+  --bs-glass: rgba(255, 255, 255, 0.92);
+  --bs-scrim: rgba(37, 35, 51, 0.4);
+  --bs-border: #e2dfec;
+  --bs-border-strong: #cac7d5;
+  --bs-panel-edge: #e2dfec;
+  --bs-text-primary: #252333;
+  --bs-text-secondary: #55526a;
+  --bs-text-tertiary: #6b6880;
+  --bs-accent: #4a18ae;
+  --bs-on-accent: #ffffff;
+  --bs-focus: #4a18ae;
+  --bs-action-primary: #4a18ae;
+  --bs-action-primary-pressed: #3b1390;
+  --bs-on-action-primary: #ffffff;
+  --bs-meetup: #f2b866;
+  --bs-on-meetup: #2a1a00;
+  --bs-meetup-strong: #8f5600;
+  --bs-park: #2e7d5b;
+  --bs-like: #c2185b;
+  --bs-danger: #b3261e;
+}
+
+/* The light map, whatever the app theme (mapHandle.ts marks the map's tone):
+   its labels are white glass with dark text. */
+html[data-map-tone="light"] {
+  --bs-map-label: var(--bs-map-label-light);
+  --bs-on-map-label: var(--bs-on-map-label-light);
+  --bs-map-label-line: var(--bs-map-label-line-light);
+}

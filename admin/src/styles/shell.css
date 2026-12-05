@@ -1,0 +1,106 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bs-surface);
+  border-bottom: 1px solid var(--bs-border);
+}
+.topbar-inner {
+  max-width: var(--panel-max);
+  margin: 0 auto;
+  padding: 0 var(--panel-gutter);
+  height: var(--panel-bar-height);
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-5);
+}
+.brand { display: flex; align-items: center; gap: var(--bs-space-2); flex-shrink: 0; }
+.brand img { width: 28px; height: 28px; border-radius: var(--bs-radius-sm); display: block; }
+.brand-name { font: var(--bs-text-section); }
+.brand-sub { font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+
+.nav { display: flex; align-self: stretch; gap: var(--bs-space-1); min-width: 0; }
+.nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--bs-space-3);
+  color: var(--bs-text-secondary);
+  font: var(--bs-text-label);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 4px solid transparent;
+  border-top: 4px solid transparent;
+}
+.nav a:hover { color: var(--bs-text-primary); }
+.nav a[aria-current="page"] { color: var(--bs-text-primary); border-bottom-color: var(--bs-accent); }
+.nav a:focus-visible { outline-offset: -4px; border-radius: var(--bs-radius-sm); }
+.topbar-end { margin-left: auto; display: flex; align-items: center; }
+
+.account { position: relative; }
+.account-button {
+  display: flex; align-items: center; gap: var(--bs-space-2);
+  min-height: 36px; padding: 2px var(--bs-space-2) 2px 2px;
+  border: 1px solid var(--bs-border); border-radius: var(--bs-radius-pill);
+  background: transparent; cursor: pointer;
+}
+.account-button:hover { background: var(--bs-surface-hover); }
+.account-placeholder { cursor: default; }
+.account-placeholder:hover { background: transparent; }
+.avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bs-accent); color: var(--bs-on-accent);
+  font: var(--bs-text-label);
+}
+.account-menu {
+  position: absolute; right: 0; top: calc(100% + var(--bs-space-2));
+  width: min(320px, calc(100vw - 2 * var(--bs-space-4)));
+  background: var(--bs-surface-raised);
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  padding: var(--bs-space-3);
+  display: flex; flex-direction: column; gap: var(--bs-space-3);
+}
+.account-menu dl { margin: 0; display: flex; flex-direction: column; gap: var(--bs-space-1); }
+.account-menu dt { font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+.account-menu dd { margin: 0 0 var(--bs-space-2); overflow-wrap: anywhere; }
+
+.page {
+  max-width: var(--panel-max);
+  margin: 0 auto;
+  padding: var(--bs-space-5) var(--panel-gutter) var(--bs-space-7);
+  display: flex; flex-direction: column; gap: var(--bs-space-5);
+}
+.page-header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--bs-space-3) var(--bs-space-4); }
+.page-header-text { display: flex; flex-direction: column; gap: var(--bs-space-1); flex: 1 1 320px; min-width: 0; }
+.page-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bs-space-2); }
+
+.gate {
+  min-height: 100vh; display: grid; place-items: center; padding: var(--bs-space-4);
+}
+.gate-card {
+  width: min(420px, 100%);
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-lg);
+  padding: var(--bs-space-5);
+  display: flex; flex-direction: column; gap: var(--bs-space-4);
+}
+
+@media (max-width: 900px) {
+  .topbar-inner { flex-wrap: wrap; height: auto; padding-top: var(--bs-space-2); row-gap: 0; }
+  .brand-sub { display: none; }
+  .nav {
+    order: 3; flex-basis: 100%; height: 44px;
+    overflow-x: auto; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--panel-gutter)); padding: 0 calc(var(--panel-gutter) - var(--bs-space-3));
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav { justify-content: space-between; gap: 0; }
+  .nav a { padding: 0 6px; font-size: 13px; }
+  .account-label { display: none; }
+  .account-button { min-height: var(--bs-target-min); min-width: var(--bs-target-min); padding: 6px; }
+  .page { padding-top: var(--bs-space-4); gap: var(--bs-space-4); }
+}

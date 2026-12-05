@@ -1,0 +1,131 @@
+/* Resizable right panel on wide web. --shell-panel is set inline from
+   usePanelWidth. */
+.map-screen.wide.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.map-screen.resizing .map-fab-stack,
+.map-screen.resizing .feed-frame { transition: none; }
+
+.panel-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--shell-panel);
+  z-index: 22;
+  width: 0;
+}
+
+.panel-resizer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--bs-panel-edge);
+  pointer-events: none;
+}
+
+.panel-resizer-handle {
+  position: absolute;
+  inset: 0 -5px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.panel-resizer-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.map-screen.resizing .panel-resizer-handle::after { background: var(--bs-accent); }
+@media (hover: hover) {
+  .panel-resizer-handle:hover::after { background: var(--bs-accent); }
+}
+.panel-resizer-handle:focus-visible::after { background: var(--bs-focus); }
+
+.panel-resizer-toggle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  /* Wholly on the map side of the edge, so it never covers a row's gutter,
+     hover or focus ring; its hit area ends at the edge. */
+  transform: translate(calc(-100% - var(--bs-space-2)), -50%);
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-border);
+  background: var(--bs-glass);
+  backdrop-filter: blur(8px);
+  color: var(--bs-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.panel-resizer-toggle svg { transition: rotate var(--bs-duration-slow) var(--bs-ease); }
+.panel-resizer-toggle.expanded svg { rotate: 180deg; }
+
+/* 28px button, 44px hit area. */
+.panel-resizer-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+@media (hover: hover) {
+  .panel-resizer-toggle:hover { background: var(--bs-surface-hover); }
+}
+.panel-resizer-toggle:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+/* Panel toggle slide (usePanelSlide). While .panel-sliding is set the panel
+   keeps its wider layout and the map its larger size, and only translate
+   animates, so no frame lays out the page or redraws the map.
+   --panel-slide-from and --panel-slide-to are the panel edge, measured from
+   where it sits at the narrow width. */
+@keyframes panel-slide-panel {
+  from { translate: calc(var(--panel-slide-span) + var(--panel-slide-from)) 0; }
+  to { translate: calc(var(--panel-slide-span) + var(--panel-slide-to)) 0; }
+}
+
+@keyframes panel-slide-edge {
+  from { translate: var(--panel-slide-from) 0; }
+  to { translate: var(--panel-slide-to) 0; }
+}
+
+/* The map keeps its center, so its content moves half as far as the edge. */
+@keyframes panel-slide-map {
+  from { translate: calc(var(--panel-slide-from) / 2) 0; }
+  to { translate: calc(var(--panel-slide-to) / 2) 0; }
+}
+
+.map-screen.panel-sliding .app-column,
+.map-screen.panel-sliding .panel-resizer {
+  animation: panel-slide-panel var(--bs-duration-slow) var(--bs-ease) both;
+}
+
+.map-screen.panel-sliding .map-fab-stack,
+.map-screen.panel-sliding .maplibregl-ctrl-top-right,
+.map-screen.panel-sliding .maplibregl-ctrl-bottom-right {
+  animation: panel-slide-edge var(--bs-duration-slow) var(--bs-ease) both;
+}
+
+.map-screen.panel-sliding .maplibregl-canvas-container,
+.map-screen.panel-sliding .loading-map {
+  animation: panel-slide-map var(--bs-duration-slow) var(--bs-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-resizer-toggle svg { transition: none; }
+}

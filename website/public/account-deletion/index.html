@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Instrukcja usunięcia konta Bespotted i powiązanych danych." />
+    <link rel="canonical" href="https://be-spotted.org/account-deletion/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-brand-icon />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <title>Usuwanie konta | Bespotted</title>
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Bespotted, strona główna">
+        <img src="/brand-icon.svg" alt="" width="28" height="28" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <nav aria-label="Nawigacja strony">
+        <a href="/#top">Strona główna</a>
+        <a class="nav-cta" href="https://app.be-spotted.org/">Otwórz</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="section shell legal-page">
+        <div class="section-heading">
+          <p class="eyebrow">Konto i dane</p>
+          <h1>Usuń konto Bespotted</h1>
+          <p class="lead">
+            Konto można usunąć w aplikacji albo poprosić o usunięcie po jej
+            odinstalowaniu. Nigdy nie wysyłaj hasła, kodu logowania ani tokenu.
+          </p>
+        </div>
+
+        <div class="legal-grid">
+          <article>
+            <span class="feature-number">01</span>
+            <h2>Bezpośrednio w aplikacji</h2>
+            <ol>
+              <li>Zaloguj się na konto, które chcesz usunąć.</li>
+              <li>Otwórz <strong>Ustawienia</strong>.</li>
+              <li>W sekcji prawnej wybierz <strong>Usuń konto i dane</strong>.</li>
+              <li>Przeczytaj komunikat i potwierdź nieodwracalną operację.</li>
+            </ol>
+            <p>
+              Backend usuwa dane Bespotted i trwale zapisuje zadanie usunięcia
+              powiązanego konta logowania w Clerk. Jeżeli Clerk jest chwilowo
+              niedostępny, zadanie jest automatycznie ponawiane.
+            </p>
+          </article>
+
+          <article>
+            <span class="feature-number">02</span>
+            <h2>Po odinstalowaniu lub utracie dostępu</h2>
+            <p>
+              Napisz z adresu powiązanego z kontem, jeśli nadal masz do niego
+              dostęp. W temacie wpisz „Usunięcie konta Bespotted”. Poprosimy
+              wyłącznie o minimalne informacje potrzebne do bezpiecznej
+              weryfikacji żądania.
+            </p>
+            <a
+              class="button primary mail-button"
+              href="mailto:kontakt@be-spotted.org?subject=Usuni%C4%99cie%20konta%20Bespotted&amp;body=Dzie%C5%84%20dobry%2C%0A%0Aprosz%C4%99%20o%20usuni%C4%99cie%20mojego%20konta%20Bespotted%20i%20powi%C4%85zanych%20danych.%0A%0ANie%20do%C5%82%C4%85czam%20has%C5%82a%2C%20kodu%20ani%20tokenu.%0A">
+              Wyślij żądanie usunięcia
+            </a>
+          </article>
+        </div>
+
+        <div class="deletion-scope">
+          <h2>Zakres usunięcia</h2>
+          <p>
+            Zwykły przepływ usuwa profil, wpisy i ich media, odpowiedzi,
+            reakcje, zapisy, obserwowanie, blokady, powiadomienia oraz
+            serwerowy zapis akceptacji. Zgłoszenia wysłane z konta zostają bez
+            Twoich danych, żeby moderacja mogła je dokończyć. Usunięcie jest
+            nieodwracalne.
+          </p>
+          <p>
+            Jeżeli prawo wymaga zachowania minimalnego rekordu bezpieczeństwa
+            lub obsługi roszczenia, dostęp do niego będzie ograniczony i dane
+            zostaną usunięte po ustaniu obowiązku. Finalne okresy retencji będą
+            opisane w zatwierdzonej Polityce prywatności przed publiczną betą.
+          </p>
+        </div>
+      </section>
+
+      <section id="english" class="english shell legal-english" lang="en">
+        <p class="eyebrow">Account and data</p>
+        <h2>Delete your Bespotted account</h2>
+        <p>
+          In the app, sign in, open <strong>Settings</strong>, select
+          <strong>Delete account and data</strong>, and confirm. If the app is
+          unavailable, email us, preferably from the address linked to the
+          account. Never send a password, sign-in code or token.
+        </p>
+        <p>
+          The backend removes Bespotted data and durably retries deletion of the
+          related Clerk sign-in account if Clerk is temporarily unavailable.
+        </p>
+        <a
+          href="mailto:kontakt@be-spotted.org?subject=Bespotted%20account%20deletion&amp;body=Hello%2C%0A%0APlease%20delete%20my%20Bespotted%20account%20and%20associated%20data.%0A%0AI%20am%20not%20including%20a%20password%2C%20code%20or%20token.%0A">
+          Request deletion by email
+        </a>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="brand footer-brand">
+        <img src="/brand-icon.svg" alt="" width="36" height="36" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </div>
+      <p><a href="/">Strona główna</a> · <a href="/privacy/">Prywatność</a> · <a href="/terms/">Regulamin</a> · <a href="/child-safety/">Bezpieczeństwo dzieci</a> · <a href="mailto:kontakt@be-spotted.org">Kontakt</a></p>
+      <p>© 2026 Bespotted. Wersja przedpremierowa.</p>
+    </footer>
+  </body>
+</html>

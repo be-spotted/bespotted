@@ -1,0 +1,157 @@
+/* Notification rows, also the conversation rows of Messages: two lines, the
+   title with its date on the right, then one line of text. The date never
+   shrinks; the name and the kind take the ellipsis. */
+.notification-row {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bs-space-3);
+  padding: var(--bs-space-3) var(--bs-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--bs-border);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.notification-row.unread,
+.notification-notice.unread .notification-row { background: color-mix(in srgb, var(--bs-accent) 6%, transparent); }
+.notification-row:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: -2px; }
+
+@media (hover: hover) {
+  .notification-row:hover { background: var(--bs-surface-hover); }
+}
+
+.notification-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.notification-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  font: var(--bs-text-body);
+  color: var(--bs-text-secondary);
+}
+
+.notification-actor {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--bs-text-primary);
+}
+
+/* A new row: bolder title, the tint and the dot. Once opened it calms down to
+   the row weight and stays in the list; the title always outranks the text. */
+.notification-row.unread .notification-actor,
+.notification-notice.unread .notification-actor { font-weight: 700; }
+
+.notification-kind {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--bs-text-secondary);
+}
+
+.notification-date {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--bs-space-2);
+  font: var(--bs-text-caption);
+  color: var(--bs-text-tertiary);
+}
+
+/* Notifications: the title (a notice's title, or a name and what they did)
+   wraps between words to a second line, never cut inside a word; the date
+   keeps the first line's end. Chat rows keep the one-line name. */
+.notification-headline {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.notification-notice.open .notification-headline,
+.notification-notice.open .notification-caption { display: block; }
+
+/* A notification's text gets two lines, cut at the end of the second; a chat
+   row keeps one line of the last message. */
+.notification-item .notification-caption {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.notification-row.unread .notification-caption { color: var(--bs-text-primary); }
+
+.notification-unread { align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--bs-accent); flex: 0 0 auto; }
+
+.notification-caption {
+  font: var(--bs-text-body);
+  color: var(--bs-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ModerationNotice.tsx: the decision in one line; a tap shows the whole
+   statement under it, the title and the decision in full. */
+.notification-notice.open .notification-caption,
+.notification-notice.open .notification-actor { white-space: normal; overflow-wrap: anywhere; }
+
+.notification-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+  padding: 0 var(--bs-space-4) var(--bs-space-3) calc(var(--bs-space-4) + 40px + var(--bs-space-3));
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.notification-details[hidden] { display: none; }
+.notification-notice.open .notification-row { border-bottom: 0; }
+/* The rest of the decision, one sentence per line. */
+.notification-statement-line { margin: 0; font: var(--bs-text-body); color: var(--bs-text-primary); overflow-wrap: anywhere; }
+
+/* Labelled lines: content, appeal, reference. Each label sits on its own
+   short line above its value, so a long Polish label never squeezes it. */
+.notification-facts { margin: var(--bs-space-1) 0 0; font: var(--bs-text-caption); }
+.notification-facts dt { margin-top: var(--bs-space-2); color: var(--bs-text-tertiary); }
+.notification-facts dt:first-child { margin-top: 0; }
+.notification-facts dd { margin: 2px 0 0; min-width: 0; color: var(--bs-text-secondary); overflow-wrap: anywhere; }
+.notification-notice-body a { color: var(--bs-accent); text-decoration: underline; }
+.notification-reference-id { user-select: all; font-variant-numeric: tabular-nums; }
+.notification-notice-action { align-self: flex-start; font: var(--bs-text-caption); color: var(--bs-accent); text-decoration: underline; padding: 4px 0; }
+
+/* Removing one notification: an X at the row's end that shows with a mouse
+   on hover or focus, in space the row always keeps. Touch clears the list
+   from the header menu. */
+.notification-item { position: relative; }
+
+.notification-dismiss {
+  position: absolute;
+  top: var(--bs-space-1);
+  right: var(--bs-space-1);
+  color: var(--bs-text-tertiary);
+  opacity: 0;
+}
+
+.notification-dismiss:focus-visible { opacity: 1; }
+
+@media (hover: hover) {
+  .notification-item > .notification-row,
+  .notification-item .notification-notice > .notification-row { padding-right: calc(var(--bs-space-4) + 32px); }
+  .notification-item:hover .notification-dismiss { opacity: 1; }
+  .notification-dismiss:hover:not(:disabled) { color: var(--bs-text-primary); }
+}
+
+@media (hover: none) {
+  .notification-dismiss { display: none; }
+}

@@ -1,0 +1,58 @@
+/* Phone: the feed names are Tabs (fit, compact) above the cards. Three names
+   always fit, so the row is no scroll container: one would escape the line's
+   touch-action, and the browser would take a vertical drag on the names
+   halfway (pointercancel), flinging the sheet open. */
+.tabs.fit.feed-switcher { flex: 0 0 auto; overflow: visible; touch-action: none; }
+
+/* Map state. The line's height adds up with the cards to FEED_PEEK_HEIGHT in
+   useCoreController. The handle bar lies under the whole line, so a tap on it,
+   or on the line beside the names, opens the list. 12px between the handle
+   bar and the tabs; the compact tab puts its line 4px under the text, 12px
+   above the selected card's outline, inside the same 56px, so the sheet's
+   stops do not change. */
+.feed-switcher-caption {
+  flex: 0 0 auto;
+  height: 56px;
+  box-sizing: border-box;
+  padding: var(--bs-space-3) 0 0 var(--bs-space-2);
+  display: flex;
+  align-items: stretch;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.feed-switcher-caption > * {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.feed-switcher-other {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-left: var(--bs-space-2);
+  font: var(--bs-text-label);
+  color: var(--bs-text-primary);
+}
+
+.feed-switcher-other:has(.icon-button) { padding-left: 0; }
+
+.feed-switcher-other > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.feed-frame.map-state:not(.docked) .feed-puller {
+  width: 100%;
+  height: 56px;
+  padding-top: 5px;
+}
+
+.feed-frame.map-state:not(.docked) .feed-puller:focus-visible {
+  outline: 2px solid var(--bs-focus);
+  outline-offset: -2px;
+  border-top-left-radius: var(--bs-radius-sheet);
+  border-top-right-radius: var(--bs-radius-sheet);
+}

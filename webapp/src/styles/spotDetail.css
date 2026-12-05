@@ -1,0 +1,277 @@
+.detail-body { padding: 14px 18px 16px; }
+
+/* The author is the sheet's header: back, who wrote it, report. */
+.detail-sheet .sheet-header { min-height: 56px; }
+
+/* The feed row's text, one step larger. */
+.detail-caption {
+  margin: 0;
+  font: var(--bs-text-lead);
+  color: var(--bs-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail-event { margin-top: var(--bs-space-3); }
+/* The open post has room: the author's own event text wraps under the tag. */
+.detail-event .event-status { flex-wrap: wrap; }
+.detail-event .event-note { white-space: normal; }
+.detail-safety { margin: var(--bs-space-3) 0 0; }
+
+.detail-media {
+  display: block;
+  width: 100%;
+  height: 270px;
+  margin-top: 16px;
+  border-radius: var(--bs-radius-lg);
+  background: #000;
+  object-fit: cover;
+}
+
+/* With the photo's ratio (--photo-ratio) the box has its final size before the
+   photo loads, and the card's small copy fills it until then (SpotMedia). */
+img.detail-media {
+  width: min(100%, calc(min(60vh, 510px) * var(--photo-ratio)));
+  max-width: 100%;
+  height: auto;
+  max-height: min(60vh, 510px);
+  object-fit: contain;
+  background: #000 center / contain no-repeat;
+}
+/* Wide: no wider than DETAIL_PHOTO_BOXES says, or the chosen copy is upscaled. */
+@media (min-width: 900px) {
+  img.detail-media {
+    width: min(100%, calc(50vw - 120px), calc(min(60vh, 510px) * var(--photo-ratio)));
+  }
+}
+
+video.detail-media,
+video.feed-image,
+video.composer-preview { object-fit: contain; }
+
+/* One muted line: when it was posted, the distance, when it ends. */
+.detail-meta {
+  margin: var(--bs-space-4) 0 0;
+  font: var(--bs-text-caption);
+  color: var(--bs-text-secondary);
+}
+
+/* A narrow screen wraps between the parts, never inside a date. */
+.detail-meta-part { white-space: nowrap; }
+
+.detail-open-app { margin-top: 14px; min-height: var(--bs-target-min); }
+
+/* The post's action row (posts.css), framed by lines between the post and
+   its replies. */
+.post-actions.detail-action-bar {
+  min-height: 56px;
+  margin: 0;
+  padding: 0 var(--bs-space-2);
+  border-top: 1px solid var(--bs-border);
+  border-bottom: 1px solid var(--bs-border);
+}
+
+/* Replies */
+.inline-replies { padding-bottom: 8px; }
+
+.inline-replies-more { display: flex; justify-content: center; padding: 4px 0; }
+
+.reply-target-bar {
+  min-height: 58px;
+  margin: 10px 12px 0;
+  padding: 0 4px 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--bs-radius-sm);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-variant);
+}
+
+.reply-target-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.reply {
+  display: flex;
+  gap: 10px;
+  padding: 16px 16px 10px;
+}
+
+.reply.nested { margin-left: 38px; padding-top: 4px; }
+
+.reply-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The same bubble as the reply preview under a feed post (postComments.css). */
+.reply-bubble {
+  align-self: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: var(--bs-radius-lg);
+  padding: 6px 12px 8px;
+  background: var(--bs-surface-hover);
+}
+
+/* The reply's author line: the post row's, in the bubble. */
+.reply-meta {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  font: var(--bs-text-caption);
+  color: var(--bs-text-secondary);
+  white-space: nowrap;
+}
+
+.reply-author {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bs-text-primary);
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .reply-author:hover { text-decoration: underline; }
+}
+.reply-meta-rest { flex: none; white-space: pre; }
+
+.reply-body {
+  margin: 0;
+  font: var(--bs-text-body);
+  color: var(--bs-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The compact action row: the first icon's glyph lines up with the bubble's
+   left edge (the 18px glyph sits 7px inside its 32px button). */
+.post-actions.reply-actions { margin: 0 -7px; }
+
+.reply-composer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 10px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface);
+}
+
+/* Under an anonymous post: the reply carries the person's name. */
+.reply-identity {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0 var(--bs-space-1);
+  font: var(--bs-text-caption);
+  color: var(--bs-text-secondary);
+}
+
+.reply-input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 160px;
+  resize: none;
+  overflow-y: auto;
+}
+
+/* The send button: the word on wide screens; on a phone a 44px round send
+   icon, so the field keeps the width ("Odpowiedz" left it about 200px). */
+.reply-send-icon { display: none; }
+@media (max-width: 899px) {
+  .reply-composer .reply-send { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .reply-send-label { display: none; }
+  .reply-send-icon { display: inline-flex; }
+}
+
+.reply-input-guest { text-align: left; color: var(--on-surface-variant); cursor: text; }
+
+/* Several pictures: one box for the whole post (PostCarousel), the row scrolls
+   sideways and snaps, the dots sit over the bottom edge. */
+.post-carousel {
+  position: relative;
+  width: 100%;
+  max-height: min(60vh, 510px);
+  margin-top: 16px;
+  border-radius: var(--bs-radius-lg);
+  overflow: hidden;
+  background: #000;
+}
+.post-carousel:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.post-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.post-carousel-track::-webkit-scrollbar { display: none; }
+
+.post-carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+/* The first slide shows the card's small copy until its own loads. */
+.post-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: center / contain no-repeat;
+}
+
+.post-carousel .post-carousel-arrow {
+  position: absolute;
+  top: calc(50% - 20px);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity var(--bs-duration-fast) var(--bs-ease);
+}
+.post-carousel-arrow.previous { left: 8px; }
+.post-carousel-arrow.next { right: 8px; }
+.post-carousel .post-carousel-arrow:disabled { visibility: hidden; }
+.post-carousel:focus-within .post-carousel-arrow { opacity: 1; }
+@media (hover: hover) {
+  .post-carousel:hover .post-carousel-arrow { opacity: 1; }
+}
+@media (hover: none) {
+  .post-carousel .post-carousel-arrow { display: none; }
+}
+
+.post-carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--bs-radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.post-carousel-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+.post-carousel-dots span.current { background: #fff; }

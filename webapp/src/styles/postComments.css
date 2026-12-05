@@ -1,0 +1,69 @@
+/* The top reply under a feed post: a row under the post whose avatar sits in
+   the post's avatar column, joined to the post's avatar by the thread line,
+   and whose bubble starts where the post text starts. */
+.post-comment {
+  position: relative;
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: var(--bs-space-3);
+  align-items: start;
+  min-width: 0;
+  /* Clears the action row's negative bottom margin, so its icons keep their
+     whole target. */
+  margin-top: var(--bs-space-2);
+  padding-top: var(--bs-space-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.post-comment-avatar { display: inline-flex; justify-self: center; }
+
+.post-comment-bubble {
+  display: block;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 12px 8px;
+  border-radius: var(--bs-radius-lg);
+  background: var(--bs-surface-hover);
+}
+
+/* A highlighted row takes the bubble's color, so the bubble takes the 8%
+   text layer every hovered control gets (controls.css): one step further
+   from the canvas in every theme, never back toward it. */
+.post-row.map-hovered .post-comment-bubble,
+.post-row:has(.post-open:focus-visible) .post-comment-bubble,
+.post-comment:focus-visible .post-comment-bubble {
+  background: color-mix(in srgb, var(--bs-text-primary) 8%, var(--bs-surface-hover));
+}
+@media (hover: hover) {
+  .post-row:hover .post-comment-bubble {
+    background: color-mix(in srgb, var(--bs-text-primary) 8%, var(--bs-surface-hover));
+  }
+}
+
+.post-comment-author {
+  display: block;
+  color: var(--bs-text-primary);
+  font: var(--bs-text-caption);
+  font-weight: 700;
+}
+
+.post-comment-body {
+  color: var(--bs-text-primary);
+  font: var(--bs-text-body);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-comment:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; border-radius: var(--bs-radius-lg); }
+
+.post-comment-placeholder { display: grid; pointer-events: none; }
+.post-comment-placeholder-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--bs-surface-hover); }
+/* Padding plus one author line and one body line of a real bubble. */
+.post-comment-placeholder .post-comment-bubble { width: 60%; height: 50px; box-sizing: border-box; }

@@ -1,0 +1,52 @@
+.hub-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: var(--bs-space-3); align-items: start; transition: opacity var(--bs-duration-base) var(--bs-ease); }
+.hub-body[aria-busy="true"] { opacity: 0.55; }
+.hub-body > .notice { grid-column: 1 / -1; }
+.hub-month::first-letter { text-transform: uppercase; }
+
+.hub-grid { display: flex; flex-direction: column; border: 1px solid var(--bs-border); border-radius: var(--bs-radius-md); overflow: hidden; }
+.hub-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.hub-week + .hub-week { border-top: 1px solid var(--bs-border); }
+.hub-weekdays span { padding: var(--bs-space-1) var(--bs-space-2); font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+.hub-cell {
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  min-height: 92px; padding: var(--bs-space-1); min-width: 0;
+  border: 0; border-left: 1px solid var(--bs-border); background: transparent;
+  color: var(--bs-text-primary); font: inherit; text-align: left; cursor: pointer;
+}
+.hub-cell:first-child { border-left: 0; }
+.hub-cell:hover { background: var(--bs-surface-hover); }
+.hub-cell:focus-visible { outline: var(--bs-focus-ring); outline-offset: -2px; }
+.hub-cell[aria-pressed="true"] { background: var(--bs-surface-hover); box-shadow: inset 0 0 0 1px var(--bs-accent); }
+.hub-cell[data-outside] .hub-date, .hub-cell[data-outside] .hub-chip { color: var(--bs-text-tertiary); }
+.hub-date { align-self: flex-start; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--bs-radius-pill); font: var(--bs-text-label); line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.hub-cell[data-today] .hub-date { background: var(--bs-accent); color: var(--bs-on-accent); }
+.hub-chip { padding: 2px 6px; border-radius: 6px; background: var(--bs-surface-hover); font: var(--bs-text-caption); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-cell:hover .hub-chip, .hub-cell[aria-pressed="true"] .hub-chip { background: var(--bs-surface-raised); }
+.hub-chip-time { color: var(--bs-text-secondary); font-variant-numeric: tabular-nums; }
+.hub-more { font: var(--bs-text-caption); font-size: 12px; color: var(--bs-text-secondary); padding-left: 6px; }
+
+.hub-agenda { display: flex; flex-direction: column; gap: var(--bs-space-1); }
+.hub-agenda-title { font: var(--bs-text-label); color: var(--bs-text-secondary); }
+.hub-agenda-title::first-letter { text-transform: uppercase; }
+.hub-rows, .hub-todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hub-row { display: flex; align-items: baseline; gap: var(--bs-space-3); min-height: 36px; padding: var(--bs-space-2) 0; border-top: 1px solid var(--bs-border); }
+.hub-time { flex: 0 0 auto; min-width: 96px; font: var(--bs-text-caption); color: var(--bs-text-secondary); font-variant-numeric: tabular-nums; }
+.hub-what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font: var(--bs-text-body); overflow-wrap: anywhere; }
+
+.hub-todo li { display: flex; align-items: flex-start; gap: var(--bs-space-3); padding: var(--bs-space-2) 0; }
+.hub-check { flex: 0 0 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--bs-border-strong); }
+.hub-check[data-done] { border-color: var(--bs-text-tertiary); background: radial-gradient(circle, var(--bs-text-tertiary) 0 4px, transparent 5px); }
+.hub-due { flex-shrink: 0; font: var(--bs-text-caption); line-height: 20px; color: var(--bs-text-secondary); font-variant-numeric: tabular-nums; }
+.hub-due[data-overdue] { color: var(--bs-danger); }
+.hub-done { border-top: 1px solid var(--bs-border); padding-top: var(--bs-space-2); }
+.hub-done summary { cursor: pointer; font: var(--bs-text-caption); color: var(--bs-text-secondary); padding: var(--bs-space-1) 0; }
+.hub-done .hub-what { color: var(--bs-text-secondary); text-decoration: line-through; }
+
+@media (max-width: 900px) {
+  .hub-body { grid-template-columns: minmax(0, 1fr); }
+  .hub-row { flex-direction: column; gap: 2px; }
+  .hub-cell { min-height: 52px; align-items: center; }
+  .hub-date { align-self: center; }
+  .hub-chip { width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--bs-accent); font-size: 0; flex: 0 0 6px; }
+  .hub-cell .hub-chip ~ .hub-chip, .hub-more { display: none; }
+}

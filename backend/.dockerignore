@@ -1,0 +1,6 @@
+target/
+data/
+uploads/
+.env
+.env.*
+!.env.example

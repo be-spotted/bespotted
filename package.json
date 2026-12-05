@@ -1,0 +1,167 @@
+{
+  "name": "bespotted_codex",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts",
+  "expo": {
+    "autolinking": {
+      "android": {
+        "exclude": [
+          "@solana-mobile/mobile-wallet-adapter-protocol"
+        ]
+      },
+      "ios": {
+        "exclude": [
+          "@solana-mobile/mobile-wallet-adapter-protocol",
+          "expo-dev-client",
+          "expo-dev-launcher",
+          "expo-dev-menu",
+          "expo-dev-menu-interface",
+          "@expo/log-box"
+        ]
+      }
+    },
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": [
+          "react-native-worklets",
+          "@maplibre/maplibre-react-native",
+          "posthog-react-native",
+          "@clerk/expo",
+          "@clerk/shared",
+          "expo-doctor",
+          "@types/react",
+          "typescript",
+          "dotenv",
+          "@expo/log-box"
+        ]
+      }
+    },
+    "install": {
+      "exclude": [
+        "expo",
+        "expo-auth-session",
+        "expo-build-properties",
+        "expo-constants",
+        "expo-crypto",
+        "expo-dev-client",
+        "expo-file-system",
+        "expo-image",
+        "expo-image-picker",
+        "expo-linking",
+        "expo-location",
+        "expo-splash-screen",
+        "expo-updates"
+      ]
+    }
+  },
+  "dependencies": {
+    "@clerk/expo": "^4.17.8",
+    "@clerk/shared": "^4.50.0",
+    "@expo/vector-icons": "^15.0.2",
+    "@maplibre/maplibre-react-native": "^11.3.6",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@tanstack/react-query": "^5.105.0",
+    "dotenv": "^17.4.2",
+    "expo": "~56.0.17",
+    "expo-apple-authentication": "~56.0.4",
+    "expo-application": "~56.0.3",
+    "expo-auth-session": "~56.0.16",
+    "expo-build-properties": "~56.0.24",
+    "expo-clipboard": "~56.0.4",
+    "expo-constants": "~56.0.18",
+    "expo-crypto": "~56.0.4",
+    "expo-dev-client": "~56.0.24",
+    "expo-device": "~56.0.4",
+    "expo-file-system": "~56.0.8",
+    "expo-font": "~56.0.7",
+    "expo-haptics": "~56.0.3",
+    "expo-image": "~56.0.11",
+    "expo-image-picker": "~56.0.22",
+    "expo-linking": "~56.0.16",
+    "expo-localization": "~56.0.6",
+    "expo-location": "~56.0.22",
+    "expo-notifications": "~56.0.26",
+    "expo-secure-store": "~56.0.4",
+    "expo-splash-screen": "~56.0.14",
+    "expo-status-bar": "~56.0.4",
+    "expo-system-ui": "~56.0.5",
+    "expo-updates": "~56.0.23",
+    "expo-video": "~56.1.4",
+    "expo-web-browser": "~56.0.6",
+    "posthog-react-native": "^4.54.3",
+    "react": "19.2.3",
+    "react-dom": "^19.2.3",
+    "react-native": "0.85.3",
+    "react-native-gesture-handler": "~2.31.1",
+    "react-native-keyboard-controller": "1.21.6",
+    "react-native-reanimated": "4.3.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-worklets": "0.8.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "expo-doctor": "1.20.0",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "0.8.15",
+    "plist": {
+      "@xmldom/xmldom": "0.9.12"
+    },
+    "brace-expansion": "5.0.12",
+    "cross-spawn": "7.1.2",
+    "ws@^7": "7.5.14",
+    "ws@^8": "8.23.1",
+    "browserslist": "4.29.0",
+    "js-yaml": "4.3.2",
+    "nanoid": "3.3.19",
+    "shell-quote": "^1.12.0",
+    "compression": "^1.8.2",
+    "source-map-js": "^1.2.2",
+    "zod": "4.6.6"
+  },
+  "scripts": {
+    "start": "expo start",
+    "brand:generate": "nix shell nixpkgs#librsvg nixpkgs#imagemagick --command node scripts/generate-brand-assets.mjs",
+    "website:dev": "node scripts/serve-website.mjs",
+    "android": "expo run:android",
+    "android:native": "expo run:android",
+    "ios": "expo run:ios",
+    "check:file-size": "node scripts/check-file-size.mjs",
+    "check:file-size:strict": "node scripts/check-file-size.mjs --strict",
+    "check:code-structure": "node scripts/check-code-structure.mjs",
+    "check:admin-isolation": "node scripts/check-admin-isolation.mjs",
+    "check:expo": "expo-doctor && expo install --check",
+    "check:audit": "node scripts/check-npm-audit.mjs",
+    "check:play-assets": "node scripts/check-play-store-assets.mjs",
+    "check:play-assets:release": "node scripts/check-play-store-assets.mjs --release",
+    "check:release-config": "node scripts/check-release-config.mjs",
+    "check:ios-prebuild": "node scripts/check-ios-prebuild.mjs",
+    "check:website": "node website/scripts/check-legal-pages.mjs",
+    "test:mobile": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:mobile-globals": "node scripts/check-mobile-globals.mjs",
+    "android:bundle:production": "node scripts/build-android-production.mjs",
+    "android:bundle:staging": "node scripts/build-android-staging.mjs",
+    "android:verify:production": "node scripts/check-android-release-manifest.mjs",
+    "android:smoke": "node scripts/android-smoke.mjs",
+    "android:smoke:check": "node scripts/android-smoke.mjs --check-only",
+    "ios:build:production": "npx --yes eas-cli@21.0.1 build --platform ios --profile ios-production",
+    "android:performance": "node scripts/android-performance.mjs",
+    "android:device:metrics": "node scripts/android-device-metrics.mjs",
+    "ota:publish": "node scripts/publish-ota-update.mjs production",
+    "ota:publish:staging": "node scripts/publish-ota-update.mjs staging",
+    "ota:publish:production": "node scripts/publish-ota-update.mjs production",
+    "moderation:model:download": "node scripts/download-polish-guard.mjs",
+    "moderation:model:verify": "node scripts/download-polish-guard.mjs --verify-only",
+    "moderation:model:benchmark": "node scripts/benchmark-polish-guard.mjs",
+    "moderation:test-server": "node scripts/fake-polish-guard.mjs"
+  },
+  "private": true,
+  "reanimated": {
+    "staticFeatureFlags": {
+      "ANDROID_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
+    }
+  }
+}

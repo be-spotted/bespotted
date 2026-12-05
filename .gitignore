@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Expo / React Native generated state
+.expo/
+.expo-shared/
+android/
+ios/
+.gradle/
+
+# Local env and machine files
+.env
+.env.*
+!.env.example
+.local/
+.direnv/
+.DS_Store
+
+# Signing keys and credential exports, including accidental root-level copies
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+!certs/certificate.pem
+*.key
+credentials.json
+google-services.json
+
+# Build outputs
+dist/
+build/
+coverage/
+.wrangler/
+*.apk
+*.aab
+
+# Backend generated state
+**/target/
+backend/data/
+backend/uploads/
+uploads/
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Generated reports and logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Per-user agent settings
+.claude/settings.local.json

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-theme-lock>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Bespotted is a map of events and announcements. We are starting at Wrocław University of Science and Technology (PWR). Open it in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bespotted" />
+    <meta property="og:title" content="Bespotted | Events and announcements at PWR" />
+    <meta
+      property="og:description"
+      content="Bespotted is a map of events and announcements. We are starting at Wrocław University of Science and Technology (PWR). Open it in your browser." />
+    <meta property="og:url" content="https://be-spotted.org/en/" />
+    <meta property="og:image" content="https://app.be-spotted.org/share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bespotted" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://be-spotted.org/en/" />
+    <link rel="alternate" hreflang="pl" href="https://be-spotted.org/" />
+    <link rel="alternate" hreflang="en" href="https://be-spotted.org/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://be-spotted.org/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-brand-icon />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/home.css" />
+    <script src="/assets/night-map.js" type="module"></script>
+    <title>Bespotted | Events and announcements at PWR</title>
+  </head>
+  <body class="homepage">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav shell">
+      <a class="brand" href="#top" aria-label="Bespotted, homepage">
+        <img src="/brand-icon.svg" alt="" width="28" height="28" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a class="language-switch" href="/" lang="pl" hreflang="pl" data-language-choice="pl" aria-label="Polska wersja">PL</a>
+      </nav>
+    </header>
+
+    <main id="main">
+    <div class="stage" data-map-stage>
+      <div class="film">
+        <picture>
+          <source media="(max-width: 700px)" type="image/avif" srcset="/map/poster-7-en-mobile.avif" width="780" height="1560" />
+          <source media="(max-width: 700px)" srcset="/map/poster-7-en-mobile.webp" width="780" height="1560" />
+          <source type="image/avif" srcset="/map/poster-7-en-desktop.avif" width="1920" height="1100" />
+          <img src="/map/poster-7-en-desktop.webp" width="1920" height="1100" fetchpriority="high" alt="A night map of the area around Wrocław University of Science and Technology, with post pins." />
+        </picture>
+        <div class="map-live" data-map aria-hidden="true"></div>
+      </div>
+      <div class="map-card is-hub" data-card="kampus" aria-hidden="true"><p class="card-place">PWR campus <span>44 m</span></p><p class="hub-meta">7 posts · 2 events today</p><p class="card-text">board game tournament, free entry</p><p class="card-when">18:00</p></div>
+      <div class="map-card" data-card="bulwar" aria-hidden="true"><p class="card-place">Odra riverside <span>1.3 km</span></p><p class="card-text">by the river tonight, bring a blanket and a speaker</p></div>
+      <div class="map-card" data-card="odra" aria-hidden="true"><p class="card-place">The Odra <span>990 m</span></p><p class="card-text">anyone lost a kayak? asking for a friend</p></div>
+      <div class="map-card" data-card="wittigowo" aria-hidden="true"><p class="card-place">Wittigowo <span>1.6 km</span></p><p class="card-text">our science club needs new people, come to the first meeting, there's pizza</p></div>
+      <div class="map-card is-hub" data-card="hala" aria-hidden="true"><p class="card-place">Centennial Hall <span>1.1 km</span></p><p class="hub-meta">6 posts · 1 event today</p><p class="card-text">fountain tonight, anyone? i promise not to get in</p><p class="card-when">19:30</p></div>
+      <div class="map-card" data-card="szczytnicki" aria-hidden="true"><p class="card-place">Szczytnicki Park <span>1.3 km</span></p><p class="card-text">frisbee in the park after 5, need two more people</p></div>
+      <div class="map-card is-hub" data-card="grunwald" aria-hidden="true"><p class="card-place">Plac Grunwaldzki <span>510 m</span></p><p class="hub-meta">5 posts · 1 event today</p><p class="card-text">found someone's student id, reply if it's yours</p></div>
+
+      <section id="top" class="hero shell">
+        <h1>See what's happening <em>at PWR.</em></h1>
+        <div class="hero-actions">
+          <a class="button primary" href="https://app.be-spotted.org/?src=landing">Open the map</a>
+          <p class="hero-note">No account, free.</p>
+        </div>
+      </section>
+      <button class="map-toggle" type="button" data-map-toggle data-pause="Pause the map animation" data-play="Play the map animation" aria-label="Pause the map animation" hidden><span aria-hidden="true"></span></button>
+      <div class="map-foot">
+        <div class="map-steps" data-map-steps aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="map-credit" id="map-credit" data-map-credit>Posts on the map are examples. Map: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">©&nbsp;OpenMapTiles</a>, data <a href="https://www.openstreetmap.org/copyright">©&nbsp;OpenStreetMap</a></p>
+        <button class="map-info" type="button" data-map-info aria-controls="map-credit" aria-expanded="true" aria-label="About the map" hidden><span aria-hidden="true">i</span></button>
+      </div>
+    </div>
+
+    </main>
+
+    <footer id="safety" class="shell">
+      <a class="brand footer-brand" href="#top" aria-label="Bespotted, back to top">
+        <img src="/brand-icon.svg" alt="" width="24" height="24" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <div class="footer-links">
+        <a href="/support/#english">Support</a>
+        <a href="/privacy/#english">Privacy</a>
+        <a href="/terms/#english">Terms</a>
+        <a href="/account-deletion/#english">Delete account</a>
+        <a href="/child-safety/#english">Safety</a>
+        <a href="/report/#english">Report content</a>
+        <a href="https://buycoffee.to/grajpap">Buy me a coffee</a>
+      </div>
+      <p>© 2026 Bespotted</p>
+      <p class="footer-credit">Bespotted is an independent project, not affiliated with Wrocław University of Science and Technology.</p>
+      <p class="footer-credit">Posts on the map are examples. Map: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">©&nbsp;OpenMapTiles</a>, data <a href="https://www.openstreetmap.org/copyright">©&nbsp;OpenStreetMap</a></p>
+      <p class="footer-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Politechnika_Wroclawska_-_budynek_glowny.jpg">Beata Zdyb</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/">CC BY-SA 3.0 PL</a>; <a href="https://commons.wikimedia.org/wiki/File:Wroclaw,_Plac_Grunwaldzki.jpg">Olgierd Rudak</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; cropped.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+/* Settings from docs/UI_GUIDELINES.md "Settings": rows, groups, sub-pages. */
+.settings-body {
+  padding: 0 0 var(--bs-space-6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* T3 Code's settings: a muted section heading, then rows divided by 1px
+   lines, edge to edge. No cards. */
+.settings-group { display: flex; flex-direction: column; border-bottom: 1px solid var(--bs-border); }
+
+.settings-group-title {
+  margin: 0;
+  padding: var(--bs-space-5) var(--bs-space-4) var(--bs-space-1);
+  font: var(--bs-text-label);
+  color: var(--bs-text-secondary);
+}
+
+.settings-card { display: flex; flex-direction: column; }
+
+.settings-row {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--bs-space-3) var(--bs-space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--bs-space-2);
+  text-align: left;
+  color: var(--bs-text-tertiary);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.settings-row + .settings-row { border-top: 1px solid var(--bs-border); }
+
+/* The control sits right of the label; when it does not fit, it goes under
+   the label and starts at the left edge. */
+.settings-row-main {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bs-space-2) var(--bs-space-3);
+}
+
+.settings-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.settings-row-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  font: var(--bs-text-body);
+  font-weight: 500;
+  color: var(--bs-text-primary);
+}
+
+.settings-row-description {
+  font: var(--bs-text-caption);
+  color: var(--bs-text-secondary);
+}
+
+.settings-row-detail { margin: 0; }
+.settings-row-detail.clamped .settings-row-detail-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.settings-more {
+  margin-top: 2px;
+  font: var(--bs-text-caption);
+  font-weight: 600;
+  color: var(--bs-accent);
+}
+
+.settings-row-control { flex: 0 0 auto; }
+
+/* A link row keeps its chevron at the right end however long its text: the
+   text wraps, the chevron never drops to a line of its own. */
+.settings-row-button .settings-row-main { flex-wrap: nowrap; }
+.settings-row-button .settings-row-main > .icon { flex: none; }
+
+/* A control placed under its row's text hugs its options from the left edge,
+   like one that fits beside the title; stretched, its options sat left of an
+   empty end. */
+.settings-row > .segmented { align-self: flex-start; }
+
+@media (hover: hover) {
+  .settings-row-button:hover:not(:disabled) { background: var(--bs-surface-hover); }
+}
+
+.settings-row-button:disabled { opacity: 0.5; }
+
+.settings-row-button:focus-visible { outline: var(--bs-focus-ring); outline-offset: -4px; border-radius: var(--bs-radius-sm); }
+.settings-row.danger .settings-row-title { color: var(--bs-danger); }
+
+/* SettingsPreferences.tsx. A value that opens a menu: plain text and a small
+   up-down mark, no box. */
+.settings-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bs-space-1);
+  min-height: var(--bs-target-min);
+  padding-left: var(--bs-space-2);
+  font: var(--bs-text-body);
+  color: var(--bs-text-secondary);
+}
+.settings-value svg { color: var(--bs-text-tertiary); }
+.settings-value:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; border-radius: var(--bs-radius-sm); }
+@media (hover: hover) {
+  .settings-value:hover { color: var(--bs-text-primary); }
+}
+
+/* Choices that show what they give. The selected one has a plain ring in the
+   text colour, never the accent. */
+.settings-swatches { display: flex; align-items: center; gap: 14px; }
+.settings-swatch {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--bs-border-strong);
+}
+/* 44px to touch, and neighbours' areas meet without overlapping. */
+.settings-swatch::after { content: ""; position: absolute; inset: -8px; }
+.settings-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--bs-text-primary); }
+.settings-swatch:focus-visible { outline: var(--bs-focus-ring); outline-offset: 5px; }
+
+/* Each dot is its theme's own surface (tokens.css), whatever theme is on. */
+.settings-swatch.theme-system { background: linear-gradient(135deg, #f9f7fc 50%, #000000 50%); }
+.settings-swatch.theme-light { background: #f9f7fc; }
+.settings-swatch.theme-dark { background: #2f3654; }
+.settings-swatch.theme-oled { background: #000000; }
+
+/* A scrap of each map: ground and two streets. */
+.settings-swatch.map-thumb { width: 46px; border-radius: var(--bs-radius-sm); }
+.settings-swatch.map-light {
+  background:
+    linear-gradient(115deg, transparent 46%, #ffffff 46% 56%, transparent 56%),
+    linear-gradient(20deg, transparent 60%, #ffffff 60% 68%, transparent 68%),
+    #dfe5dc;
+}
+.settings-swatch.map-dark {
+  background:
+    linear-gradient(115deg, transparent 46%, #2a2d40 46% 56%, transparent 56%),
+    linear-gradient(20deg, transparent 60%, #2a2d40 60% 68%, transparent 68%),
+    #0d0e15;
+}
+
+.segmented {
+  display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--bs-radius-md);
+  border: 1px solid var(--bs-border);
+  background: var(--bs-surface);
+}
+
+.segment {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: var(--bs-target-min);
+  padding: 0 10px;
+  border-radius: var(--bs-radius-sm);
+  font: var(--bs-text-label);
+  color: var(--bs-text-secondary);
+  transition: background var(--bs-duration-fast) var(--bs-ease), color var(--bs-duration-fast) var(--bs-ease);
+}
+
+@media (hover: hover) {
+  .segment:hover:not(.active) { background: var(--bs-surface-hover); color: var(--bs-text-primary); }
+}
+
+.segment:focus-visible { outline: var(--bs-focus-ring); outline-offset: 1px; }
+
+.segment.active {
+  background: var(--bs-accent);
+  color: var(--bs-on-accent);
+}
+
+@media (pointer: fine) {
+  .segment { min-height: 32px; }
+}
+
+@media (max-width: 359px) {
+  .segment { padding: 0 7px; }
+}
+

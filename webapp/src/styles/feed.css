@@ -1,0 +1,259 @@
+/* Feed sheet */
+.feed-frame {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 12;
+  background: transparent;
+}
+
+/* Laid out at the full height and slid by transform (sheetMotion.ts). */
+.feed-frame:not(.docked) { will-change: transform; }
+
+.feed-frame.docked {
+  top: 0;
+  height: auto;
+  transition: none;
+}
+
+.feed-frame.docked .feed-sheet {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.feed-frame.docked .feed-header {
+  height: auto;
+  padding: var(--bs-space-3) var(--bs-space-2) var(--bs-space-1) var(--bs-space-4);
+}
+
+.feed-sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top-left-radius: var(--bs-radius-sheet);
+  border-top-right-radius: var(--bs-radius-sheet);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.feed-sheet.full { border-radius: 0; }
+
+/* Phone list: the floating "Mapa" pill and "+" get a fade of the sheet's own
+   colour under them, so they never sit on a line of text; the list's end room
+   (spots.css) lets the last row scroll clear of it. */
+.feed-frame:not(.docked):not(.map-state) .feed-sheet { position: relative; }
+.feed-frame:not(.docked):not(.map-state) .feed-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: calc(112px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--surface) 72%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feed-frame:not(.docked):not(.map-state) .feed-sheet::after { transition: height 180ms var(--bs-ease); }
+}
+
+.feed-puller {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  padding-top: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  touch-action: none;
+  z-index: 2;
+}
+
+.feed-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: var(--bs-radius-pill);
+  background: var(--outline-variant);
+}
+
+.feed-header {
+  padding: 26px var(--bs-space-3) var(--bs-space-1) var(--bs-space-4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  touch-action: none;
+}
+
+.feed-title-wrap {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.feed-title {
+  margin: 0;
+  font: var(--bs-text-title);
+  color: var(--bs-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-subtitle {
+  font: var(--bs-text-caption);
+  color: var(--bs-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
+}
+
+/* Room after the last rows while a map hover lifts one of them to the top,
+   see listReveal.ts. */
+.has-reveal-space::after {
+  content: "";
+  display: block;
+  flex: none;
+  height: var(--reveal-space);
+}
+
+.feed-divider {
+  border: 0;
+  border-top: 1px solid var(--bs-border);
+  margin: 0;
+}
+
+/* A load behind the list (FeedProgress.tsx): a thin line, never a blocking state. */
+.feed-header,
+.feed-list-top { position: relative; }
+
+.feed-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--bs-duration-fast) var(--bs-ease);
+}
+
+.feed-progress.visible { opacity: 1; }
+
+.feed-progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background: var(--bs-accent);
+  animation: feed-progress 1.2s var(--bs-ease) infinite;
+}
+
+@keyframes feed-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-progress::after { width: 100%; opacity: 0.5; animation: none; }
+}
+
+/* A hub opened from the map: back sits left of the title. */
+.spot-group-header { align-items: center; padding-left: var(--bs-space-2); }
+
+/* Beside the phone's search and account buttons a group's count line can be
+   longer than the room left: it wraps instead of losing its end. */
+.feed-frame:not(.docked) .spot-group-header .feed-subtitle { white-space: normal; }
+/* Admin only: rename or hide the place the posts gather on. */
+
+/* Phone sheet. */
+.feed-frame:not(.docked) .feed-puller { height: 16px; }
+
+.feed-frame:not(.docked) .feed-title-wrap { min-height: 0; }
+
+.feed-frame:not(.docked) .feed-sheet { position: relative; padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+
+/* The map state is the cards plus the home indicator inset (sheetStops), and
+   the padding above sits at the foot of the full height sheet, out of sight.
+   The list kept under the cards starts below that inset, so the strip under
+   the cards is the sheet's own colour. */
+.feed-frame.map-state:not(.docked) .feed-content { margin-top: env(safe-area-inset-bottom); }
+
+/* Phone list: says the list is narrowed to the map area. */
+.feed-area-note {
+  padding: 0 var(--bs-space-2);
+  font: var(--bs-text-label);
+  color: var(--bs-text-secondary);
+}
+
+
+/* CountryFeed.tsx: a city row lights up with its square on the map, and its
+   teaser stays one line. */
+.country-row.is-highlighted .list-row { background: var(--bs-surface-hover); }
+.country-row .list-row-detail { -webkit-line-clamp: 1; }
+
+/* FeedStaleNote: the list is an older one. Wide, it takes the header's
+   caption line; on a phone, a dark label at the top left, where "Ten obszar"
+   sits over the list, clear of the search and account buttons. */
+.feed-stale { display: flex; align-items: baseline; gap: var(--bs-space-2); min-width: 0; font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+.feed-stale-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-stale-retry { flex: none; font: var(--bs-text-caption); font-weight: 600; color: var(--bs-accent); }
+@media (hover: hover) {
+  .feed-stale-retry:hover { color: var(--bs-text-primary); }
+}
+.feed-stale-retry:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; border-radius: var(--bs-radius-sm); }
+.feed-stale-floating {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 16px);
+  left: 60px;
+  right: calc(var(--top-actions-width) + 24px);
+  z-index: 26;
+  min-height: 36px;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: calc(100% - 60px - var(--top-actions-width) - 24px);
+  box-sizing: border-box;
+  padding: 0 var(--bs-space-3);
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-map-label-line);
+  background: var(--bs-map-label);
+  color: var(--bs-on-map-label);
+}
+.map-screen:not(.wide):has(.feed-frame:not(.map-state)) .feed-stale-floating { left: var(--bs-space-4); max-width: calc(100% - 16px - var(--top-actions-width) - 24px); }
+/* The status word is never cut: the retry is an icon here, and the short
+   labels must fit in the narrowest phone in both languages. */
+.feed-stale-floating { gap: 0; padding-right: 0; }
+.feed-stale-floating .feed-stale-text { flex: none; overflow: visible; }
+.feed-stale-floating .feed-stale-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 40px;
+  margin-block: -1px;
+  border-radius: var(--bs-radius-pill);
+  color: var(--bs-accent);
+}
+.feed-stale-floating .feed-stale-retry:focus-visible { outline-offset: -2px; }

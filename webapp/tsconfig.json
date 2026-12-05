@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@shared/*": ["../src/*"],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "@tanstack/react-query": ["./node_modules/@tanstack/react-query"],
+      "@react-native-async-storage/async-storage": ["./shims/async-storage.ts"]
+    }
+  },
+  "include": ["src", "shims", "scripts", "vite.config.ts", "../src/i18n/copy.ts", "../src/lib", "../src/features/spots/topics.ts", "../src/features/spots/spotList.ts", "../src/features/spots/demoData.ts", "../src/features/spots/storage.ts", "../src/features/spots/pendingSpotDeletes.ts", "../src/features/map/mapStyleFallback.ts", "../src/features/map/mapStyleTuning.ts", "../src/features/map/hubPresentation.ts", "../src/features/map/spotLocationLayout.ts", "../src/features/map/location/locationLogic.ts", "../src/app/types.ts"]
+}

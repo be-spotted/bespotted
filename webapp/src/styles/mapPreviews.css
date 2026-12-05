@@ -1,0 +1,264 @@
+/* Pins and notes over the map, see docs/UI_GUIDELINES.md "Map language". */
+.spot-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* maplibre owns the marker root's transform and opacity, so only children animate. */
+.spot-note > * {
+  animation: spot-note-in 360ms var(--bs-ease) var(--note-delay, 0ms) backwards;
+  transition: opacity 240ms var(--bs-ease);
+}
+
+.place-hub > * { transition: opacity 240ms var(--bs-ease); }
+
+.spot-note:focus-within { z-index: 2; }
+@media (hover: hover) {
+  .spot-note:hover { z-index: 2; }
+}
+
+.is-zooming .spot-note > *,
+.spot-note.is-covered > * { opacity: 0; pointer-events: none; }
+/* A note made already covered must not fade in first: its entry animation
+   would show it over the open pin until it ends. */
+.spot-note.is-covered > * { animation: none; }
+/* maplibre sets an inline opacity on the marker root, so dim its children. */
+.map-screen.placing .place-hub { pointer-events: none; }
+.map-screen.placing .place-hub * { pointer-events: none; }
+.map-screen.placing .place-hub > * { opacity: 0.8; }
+/* The place a new post goes to is named by its circle and the place row, so
+   its square steps aside instead of fighting the pin's note. */
+.map-screen.placing .place-hub.is-target > * { opacity: 0; }
+.map-screen.placing .place-hub.is-circled .place-hub-note,
+.map-screen.placing .place-hub.is-circled .spot-note-tail { opacity: 0; }
+/* The pin being placed stays above the hub it would land in. */
+.map-screen.placing .draft-pin { z-index: 2; }
+/* A finger held on the map grows the new post's pin under it, with its foot
+   on the place, while a ring closes around the finger (useMapHold.ts). */
+.map-hold { z-index: 2; pointer-events: none; }
+.map-hold .hold-pin { transform-origin: 50% 100%; cursor: default; }
+.map-hold-ring { position: absolute; left: 50%; bottom: 0; translate: -50% 50%; overflow: visible; }
+.map-hold-ring circle { fill: none; stroke-width: 3; }
+.map-hold-track { stroke: var(--bs-border-strong); }
+.map-hold-progress { stroke: var(--bs-accent); stroke-linecap: round; }
+/* While the pin is dragged its note steps aside, so the posts and the place
+   names under it show. */
+.draft-pin .map-pin-label { transition: opacity 140ms var(--bs-ease); }
+.draft-pin.is-dragging .map-pin-label { opacity: 0; }
+
+.spot-note-body {
+  display: block;
+  max-width: 200px;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--bs-radius-pill);
+  background: var(--bs-map-card);
+  color: var(--bs-on-map-card);
+  box-shadow: var(--bs-map-note-shadow);
+  font: 500 13px/26px var(--bs-font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.spot-note-body:focus-visible,
+.place-hub-button:focus-visible .spot-note-body {
+  outline: 2px solid var(--bs-focus);
+  outline-offset: 2px;
+}
+
+.spot-note-tail {
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  border-top: 4px solid var(--bs-map-card);
+  transform: translateX(var(--pointer-shift, 0px));
+}
+
+@keyframes spot-note-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Moving copies of pins and squares while groups split or merge, see
+   groupTransitions.ts. Under the DOM markers, over the map. */
+.map-transition-overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* The open pin starts exactly on the map's own drawing, then grows from its tip. */
+.spot-open-pin { z-index: 3; pointer-events: none; }
+
+.spot-open-pin canvas,
+.place-hub-square canvas {
+  display: block;
+  width: calc(64px * var(--pin-scale, 1));
+  height: calc(81px * var(--pin-scale, 1));
+  transform-origin: 50% 90.1%;
+  transition: transform var(--bs-duration-slow) var(--bs-ease);
+}
+
+/* The map shows no card, so the pin alone has to stand out. */
+.spot-open-pin.is-open canvas,
+.spot-open-pin.is-open .pin-breath-frame {
+  transform: scale(1.3);
+  transition: transform 460ms var(--bs-ease);
+}
+
+/* Under a swipe of the phone card row a pin is as open as its card is in view
+   (useOpenSpotMarker.ts): 1 is the open size above, and nothing eases, the
+   finger is the motion. */
+.spot-open-pin.is-swiping canvas,
+.spot-open-pin.is-swiping .pin-breath-frame {
+  transform: scale(calc(1 + 0.3 * var(--open-share, 0)));
+  transition: none;
+}
+
+/* The ring a landing pin leaves on the map under its tip (pinLanding.ts). */
+.spot-open-pin-wave {
+  position: absolute;
+  left: 50%;
+  top: 90.1%;
+  z-index: -1;
+  width: calc(var(--wave-size) * var(--pin-scale, 1));
+  height: calc(var(--wave-size) * var(--pin-scale, 1));
+  margin: calc(var(--wave-size) * var(--pin-scale, 1) / -2);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The breath of a meetup that is running now (useMeetupBreath.ts): a thin
+   ring around the pin's disk that swells and settles. Its numbers come from
+   pinBreathMotion.ts as variables. Styles alone move it, so the map is not
+   drawn again; it is not made with reduced motion. */
+.pin-breath {
+  z-index: 0;
+  width: calc(var(--breath-disk) * var(--pin-scale, 1));
+  height: calc(var(--breath-disk) * var(--pin-scale, 1));
+  pointer-events: none;
+}
+
+.pin-breath::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--breath-width) solid var(--breath-color);
+  border-radius: 50%;
+  animation: pin-breath var(--breath-ms) ease-in-out var(--breath-delay) infinite alternate;
+}
+
+.pin-breath.is-covered,
+.pin-breath.is-moving { display: none; }
+
+/* On the open pin the ring sits in a frame over the canvas that is sized and
+   moved exactly like it (pinBreath.ts), so it stays on the disk. */
+.spot-open-pin .pin-breath-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 90.1%;
+  transition: transform var(--bs-duration-slow) var(--bs-ease);
+}
+
+.pin-breath-frame .pin-breath {
+  position: absolute;
+  left: 50%;
+  top: var(--breath-middle);
+  margin: calc(var(--breath-disk) * var(--pin-scale, 1) / -2);
+}
+
+@keyframes pin-breath {
+  from { transform: scale(var(--breath-from)); opacity: var(--breath-rest); }
+  to { transform: scale(var(--breath-to)); opacity: var(--breath-peak); }
+}
+
+/* Place hubs: the square clusters draw, with the place in a note above it. */
+.place-hub { z-index: 1; }
+
+.place-hub-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* A city's square zooms into the city; a named hub opens its posts. */
+.place-hub[data-hub-id^="city:"] .place-hub-button { cursor: zoom-in; }
+
+.place-hub.is-highlighted .place-hub-square canvas,
+.place-hub-button:focus-visible .place-hub-square canvas { transform: scale(1.14); }
+@media (hover: hover) {
+  .place-hub-button:hover .place-hub-square canvas { transform: scale(1.14); }
+}
+
+/* The square's image starts 19px above the square itself. */
+.place-hub-square { display: block; margin-top: calc(-13px * var(--pin-scale, 1)); }
+
+.place-hub-note { position: relative; z-index: 1; }
+
+/* A place's name: dark glass, never a white bubble, and short enough to stay
+   on screen beside its square. */
+.spot-note-body.place-hub-note {
+  max-width: 150px;
+  box-sizing: border-box;
+  border: 1px solid var(--bs-map-label-line);
+  background: var(--bs-map-label);
+  color: var(--bs-on-map-label);
+  box-shadow: none;
+  line-height: 24px;
+}
+
+.place-hub-button .spot-note-tail { border-top-color: var(--bs-map-label-line); }
+
+.place-hub-note,
+.place-hub-button .spot-note-tail { transition: opacity 240ms var(--bs-ease); }
+.place-hub.is-under-control .place-hub-note,
+.place-hub.is-under-control .spot-note-tail { opacity: 0; }
+
+/* Names of the places a new post can go to, under each circle's edge. */
+.hub-circle-label { pointer-events: none; }
+
+.hub-circle-label .hub-circle-label-text {
+  display: block;
+  max-width: 160px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-map-label-line);
+  background: var(--bs-map-label);
+  color: var(--bs-on-map-label);
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+  animation: spot-note-in 220ms var(--bs-ease) backwards;
+}
+
+.hub-circle-label.is-target { z-index: 1; }
+
+.hub-circle-label.is-target .hub-circle-label-text {
+  background: var(--bs-accent);
+  color: var(--bs-on-accent);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-note > *,
+  .place-hub > *,
+  .hub-circle-label-text,
+  .spot-open-pin canvas,
+  .place-hub-square canvas { animation: none !important; transition: none !important; }
+}
+
+/* A city square that took in its neighbours: "Katowice +3", the count kept
+   whole while a long name takes the ellipsis. */
+.place-hub-note:has(.place-hub-more) { display: flex; gap: 4px; }
+.place-hub-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.place-hub-more { flex: 0 0 auto; }

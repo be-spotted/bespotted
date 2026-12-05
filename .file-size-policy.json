@@ -1,0 +1,26 @@
+{
+  "maxLines": 500,
+  "warnLines": 300,
+  "includeUntracked": true,
+  "ignore": [
+    "package-lock.json",
+    "webapp/package-lock.json",
+    "admin/package-lock.json",
+    "backend/Cargo.lock",
+    "flake.lock",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.webp",
+    "*.woff2",
+    "website/public/map/",
+    "*.ico",
+    "*.db",
+    "*.apk",
+    "*.aab",
+    "*.zip",
+    "*.html",
+    "*.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,170 @@
+/* Brand + loading */
+.brand-mark {
+  background: #E8E9FA;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Spinner renders a span: inline, it would drop its size and show as a thin
+   sliver of its border. */
+.loading-spinner {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--outline-variant);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.login-copy {
+  max-width: 340px;
+  margin: var(--bs-space-1) 0 var(--bs-space-5);
+  font: var(--bs-text-body);
+  color: var(--bs-text-secondary);
+  text-align: center;
+}
+
+.login-notice {
+  color: var(--bs-text-primary);
+}
+
+.google-sign-in-button {
+  min-height: 44px;
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #3c4043;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 var(--bs-space-4);
+  width: 100%;
+  max-width: 320px;
+  position: relative;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.google-sign-in-button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+
+.google-sign-in-button:active:not(:disabled) { background: #f1f3f4; }
+@media (hover: hover) {
+  .google-sign-in-button:hover:not(:disabled) { background: #f1f3f4; }
+}
+.google-sign-in-button:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.google-sign-in-icon-box {
+  position: absolute;
+  left: 14px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.google-sign-in-icon-image {
+  width: 18px;
+  height: 18px;
+}
+
+.google-sign-in-text {
+  font: 600 15px/20px var(--bs-font);
+  letter-spacing: 0.1px;
+  color: #3c4043;
+}
+
+.google-button-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e2e2;
+  border-top-color: #5f6368;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.login-primary-button {
+  min-height: 44px;
+  margin-bottom: var(--bs-space-1);
+  border: 0;
+  border-radius: var(--bs-radius-pill);
+  background: var(--bs-action-primary);
+  color: var(--bs-on-action-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.login-primary-button:active { background: var(--bs-action-primary-pressed); }
+@media (hover: hover) {
+  .login-primary-button:hover { background: var(--bs-action-primary-pressed); }
+}
+.login-primary-button:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+.login-escape-status {
+  margin: var(--bs-space-2) 0 var(--bs-space-4);
+}
+
+.login-secondary-button {
+  min-height: 44px;
+  margin-top: var(--bs-space-3);
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-border-strong);
+  color: var(--bs-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  font-weight: 700;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.login-secondary-button:active { background: var(--bs-surface-hover); }
+@media (hover: hover) {
+  .login-secondary-button:hover { background: var(--bs-surface-hover); }
+}
+.login-secondary-button:focus-visible { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+
+/* Sign-in prompt, see docs/UI_GUIDELINES.md "Guests": the small dialog, the
+   Google button keeps Google's own white style. */
+.sign-in-prompt .google-sign-in-button { max-width: none; }
+.sign-in-prompt .login-copy { margin: 0 0 var(--bs-space-3); text-align: left; max-width: none; }
+.sign-in-prompt .login-primary-button,
+.sign-in-prompt .login-secondary-button { max-width: none; }
+
+/* Clerk's bot check on the return from Google, in the middle of the page.
+   Clerk keeps the inner box at zero height unless the person has to answer. */
+.sso-captcha {
+  position: fixed;
+  inset: 0;
+  z-index: 9001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sso-captcha > div {
+  overflow: hidden;
+  pointer-events: auto;
+}

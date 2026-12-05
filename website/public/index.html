@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl" data-theme="dark" data-theme-lock>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Bespotted to mapa wydarzeń i ogłoszeń. Zaczynamy od Politechniki Wrocławskiej. Otwórz w przeglądarce." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bespotted" />
+    <meta property="og:title" content="Bespotted | Wydarzenia i ogłoszenia na PWR" />
+    <meta
+      property="og:description"
+      content="Bespotted to mapa wydarzeń i ogłoszeń. Zaczynamy od Politechniki Wrocławskiej. Otwórz w przeglądarce." />
+    <meta property="og:url" content="https://be-spotted.org/" />
+    <meta property="og:image" content="https://app.be-spotted.org/share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bespotted" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://be-spotted.org/" />
+    <link rel="alternate" hreflang="pl" href="https://be-spotted.org/" />
+    <link rel="alternate" hreflang="en" href="https://be-spotted.org/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://be-spotted.org/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-brand-icon />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/home.css" />
+    <script src="/assets/night-map.js" type="module"></script>
+    <title>Bespotted | Wydarzenia i ogłoszenia na PWR</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://be-spotted.org/#website",
+            "url": "https://be-spotted.org/",
+            "name": "Bespotted",
+            "alternateName": ["be-spotted", "Be Spotted"],
+            "inLanguage": ["pl", "en"],
+            "publisher": { "@id": "https://be-spotted.org/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://be-spotted.org/#organization",
+            "name": "Bespotted",
+            "url": "https://be-spotted.org/",
+            "logo": "https://app.be-spotted.org/icon-512.png"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="homepage">
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+
+    <header class="nav shell">
+      <a class="brand" href="#top" aria-label="Bespotted, strona główna">
+        <img src="/brand-icon.svg" alt="" width="28" height="28" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <nav aria-label="Nawigacja strony">
+        <a class="language-switch" href="/en/" lang="en" hreflang="en" data-language-choice="en" aria-label="English version">EN</a>
+      </nav>
+    </header>
+
+    <main id="main">
+    <div class="stage" data-map-stage>
+      <div class="film">
+        <picture>
+          <source media="(max-width: 700px)" type="image/avif" srcset="/map/poster-7-pl-mobile.avif" width="780" height="1560" />
+          <source media="(max-width: 700px)" srcset="/map/poster-7-pl-mobile.webp" width="780" height="1560" />
+          <source type="image/avif" srcset="/map/poster-7-pl-desktop.avif" width="1920" height="1100" />
+          <img src="/map/poster-7-pl-desktop.webp" width="1920" height="1100" fetchpriority="high" alt="Nocna mapa okolic Politechniki Wrocławskiej z pinezkami wpisów." />
+        </picture>
+        <div class="map-live" data-map aria-hidden="true"></div>
+      </div>
+      <div class="map-card is-hub" data-card="kampus" aria-hidden="true"><p class="card-place">Kampus PWR <span>44 m</span></p><p class="hub-meta">7 wpisów · 2 wydarzenia dziś</p><p class="card-text">turniej planszówek, wstęp wolny</p><p class="card-when">18:00</p></div>
+      <div class="map-card" data-card="bulwar" aria-hidden="true"><p class="card-place">Bulwar nad Odrą <span>1,3 km</span></p><p class="card-text">wieczorem na bulwarze, bierzcie koc i głośnik</p></div>
+      <div class="map-card" data-card="odra" aria-hidden="true"><p class="card-place">Odra <span>990 m</span></p><p class="card-text">ktoś zgubił kajak? pytam dla kolegi</p></div>
+      <div class="map-card" data-card="wittigowo" aria-hidden="true"><p class="card-place">Wittigowo <span>1,6 km</span></p><p class="card-text">nasze koło szuka ludzi, wpadajcie na pierwsze spotkanie, będzie pizza</p></div>
+      <div class="map-card is-hub" data-card="hala" aria-hidden="true"><p class="card-place">Hala Stulecia <span>1,1 km</span></p><p class="hub-meta">6 wpisów · 1 wydarzenie dziś</p><p class="card-text">kto na fontannę wieczorem? obiecuję nie wchodzić</p><p class="card-when">19:30</p></div>
+      <div class="map-card" data-card="szczytnicki" aria-hidden="true"><p class="card-place">Park Szczytnicki <span>1,3 km</span></p><p class="card-text">frisbee w parku po 17, brakuje jeszcze dwóch osób</p></div>
+      <div class="map-card is-hub" data-card="grunwald" aria-hidden="true"><p class="card-place">Plac Grunwaldzki <span>510 m</span></p><p class="hub-meta">5 wpisów · 1 wydarzenie dziś</p><p class="card-text">znalazłem czyjąś legitkę, pisz jak twoja</p></div>
+
+      <section id="top" class="hero shell">
+        <h1>Zobacz, co się dzieje <em>na PWR.</em></h1>
+        <div class="hero-actions">
+          <a class="button primary" href="https://app.be-spotted.org/?src=landing">Otwórz mapę</a>
+          <p class="hero-note">Bez konta, za darmo.</p>
+        </div>
+      </section>
+      <button class="map-toggle" type="button" data-map-toggle data-pause="Zatrzymaj animację mapy" data-play="Wznów animację mapy" aria-label="Zatrzymaj animację mapy" hidden><span aria-hidden="true"></span></button>
+      <div class="map-foot">
+        <div class="map-steps" data-map-steps aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="map-credit" id="map-credit" data-map-credit>Wpisy na mapie to przykłady. Mapa: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">©&nbsp;OpenMapTiles</a>, dane <a href="https://www.openstreetmap.org/copyright">©&nbsp;OpenStreetMap</a></p>
+        <button class="map-info" type="button" data-map-info aria-controls="map-credit" aria-expanded="true" aria-label="Informacje o mapie" hidden><span aria-hidden="true">i</span></button>
+      </div>
+    </div>
+
+    </main>
+
+    <footer id="safety" class="shell">
+      <a class="brand footer-brand" href="#top" aria-label="Bespotted, wróć na górę">
+        <img src="/brand-icon.svg" alt="" width="24" height="24" data-brand-mark="icon" />
+        <span>Bespotted</span>
+      </a>
+      <div class="footer-links">
+        <a href="/support/">Wsparcie</a>
+        <a href="/privacy/">Prywatność</a>
+        <a href="/terms/">Regulamin</a>
+        <a href="/account-deletion/">Usuń konto</a>
+        <a href="/child-safety/">Bezpieczeństwo</a>
+        <a href="/report/">Zgłoś treść</a>
+        <a href="https://buycoffee.to/grajpap">Postaw kawę</a>
+      </div>
+      <p>© 2026 Bespotted</p>
+      <p class="footer-credit">Bespotted to niezależny projekt, niezwiązany z Politechniką Wrocławską.</p>
+      <p class="footer-credit">Wpisy na mapie to przykłady. Mapa: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">©&nbsp;OpenMapTiles</a>, dane <a href="https://www.openstreetmap.org/copyright">©&nbsp;OpenStreetMap</a></p>
+      <p class="footer-credit">Zdjęcia: <a href="https://commons.wikimedia.org/wiki/File:Politechnika_Wroclawska_-_budynek_glowny.jpg">Beata Zdyb</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/">CC BY-SA 3.0 PL</a>; <a href="https://commons.wikimedia.org/wiki/File:Wroclaw,_Plac_Grunwaldzki.jpg">Olgierd Rudak</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; kadrowane.</p>
+    </footer>
+  </body>
+</html>

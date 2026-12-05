@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl" data-theme="oled">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Bespotted: panel operatora</title>
+    <script>
+      // Before the first paint: the app's black theme, or light only when the
+      // system asks for light. Inline, so it costs no request before the shell.
+      (function () {
+        var light = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+        var apply = function () {
+          document.documentElement.setAttribute("data-theme", light && light.matches ? "light" : "oled");
+        };
+        apply();
+        if (light && light.addEventListener) light.addEventListener("change", apply);
+      })();
+    </script>
+    <!-- clerk-boot -->
+  </head>
+  <body>
+    <noscript>Panel potrzebuje włączonego JavaScriptu.</noscript>
+    <div id="root">
+      <!-- The shell paints before any script runs; React replaces it with the
+           same shape (src/shell/PanelFrame.tsx, TopBar.tsx, PageSkeleton.tsx). -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <img src="../webapp/public/favicon.svg?no-inline" alt="" width="28" height="28" />
+            <span class="brand-name">Bespotted</span>
+            <span class="brand-sub">Panel operatora</span>
+          </div>
+          <nav class="nav" aria-label="Panel operatora">
+            <a href="%BASE_URL%">Skrzynka</a>
+            <a href="#stats">Statystyki</a>
+            <a href="#actions">Akcje na treści</a>
+            <a href="#places">Miejsca</a>
+            <a href="#lab">Laboratorium</a>
+            <a href="#hub">Centrum</a>
+          </nav>
+          <div class="topbar-end">
+            <span class="account-button account-placeholder" aria-hidden="true"><span class="avatar skeleton"></span></span>
+          </div>
+        </div>
+      </header>
+      <main class="page" aria-busy="true">
+        <header class="page-header">
+          <div class="page-header-text">
+            <h1><span class="skeleton skeleton-line skeleton-title"></span></h1>
+            <p class="muted small"><span class="skeleton skeleton-line skeleton-caption"></span></p>
+          </div>
+        </header>
+        <div class="list" role="status" aria-label="Ładowanie...">
+          <div class="skeleton skeleton-row"></div>
+          <div class="skeleton skeleton-row"></div>
+          <div class="skeleton skeleton-row"></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

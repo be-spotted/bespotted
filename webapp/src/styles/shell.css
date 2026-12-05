@@ -1,0 +1,326 @@
+/* App shell from docs/UI_GUIDELINES.md "Navigation and layout": compact
+   rail with labels from 900px, phone layout below 900px. */
+.map-screen.wide {
+  --shell-rail: var(--bs-rail-width);
+  --shell-panel: var(--bs-panel-width);
+  /* Where the map ends. Differs from --shell-panel only during a panel slide. */
+  --shell-map-panel: var(--shell-panel);
+  background: var(--bs-canvas);
+}
+
+/* The map ends where the rail and panel start. Map padding would do the
+   same, but maplibre 6 then stops placing labels once you zoom in. */
+.map-screen.wide .map-layer-section {
+  left: var(--shell-rail);
+  right: var(--shell-map-panel);
+}
+
+.map-screen.wide .app-column {
+  width: var(--shell-panel);
+  background: var(--bs-canvas);
+  border-left: 1px solid var(--bs-border);
+  box-shadow: none;
+}
+
+.map-screen.wide .loading-map { left: calc(50% + var(--shell-rail) / 2 - var(--shell-map-panel) / 2); }
+
+/* Navigation rail */
+.nav-rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--shell-rail);
+  box-sizing: border-box;
+  padding: var(--bs-space-3) var(--bs-space-1) var(--bs-space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bs-space-2);
+  overflow: hidden auto;
+  background: var(--bs-canvas);
+  border-right: 1px solid var(--bs-border);
+  color: var(--bs-text-primary);
+}
+
+.nav-rail.inert { opacity: 0.5; }
+
+.nav-rail button:focus-visible {
+  outline: 2px solid var(--bs-focus);
+  outline-offset: 2px;
+}
+
+.nav-rail-logo {
+  display: flex;
+  padding: 7px;
+  margin-bottom: var(--bs-space-2);
+  border-radius: var(--bs-radius-md);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.nav-rail-items {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bs-space-3);
+}
+
+.nav-rail-items > li { width: 100%; }
+
+.nav-rail-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bs-space-1);
+  padding: 0;
+  color: var(--bs-text-secondary);
+  font: var(--bs-text-nav);
+}
+
+.nav-rail-item.active { color: var(--bs-text-primary); }
+
+.nav-rail-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--bs-radius-pill);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+@media (hover: hover) {
+  .nav-rail-logo:hover,
+  .nav-rail-item:hover .nav-rail-icon { background: var(--bs-surface-hover); }
+}
+/* The ring sits on the pill that hover fills, not on the full-width button. */
+.nav-rail .nav-rail-item:focus-visible { outline: none; }
+.nav-rail-item:focus-visible .nav-rail-icon { outline: 2px solid var(--bs-focus); outline-offset: 2px; }
+.nav-rail-item.active .nav-rail-icon { background: var(--bs-nav-current); }
+
+/* Every label is one word or two short ones and stays on one line, so the
+   items share one height in both languages; the copy is sized for it
+   ("Powiadomienia" is the widest). Never broken inside a word. */
+.nav-rail-label {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Where the rail puts the shared CountBadge (badge.css): on its icon pill. */
+.nav-rail-badge {
+  position: absolute;
+  top: -3px;
+  right: 6px;
+}
+
+.nav-rail-people {
+  width: 100%;
+  margin-top: var(--bs-space-2);
+  padding-top: var(--bs-space-4);
+  border-top: 1px solid var(--bs-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bs-space-2);
+}
+
+/* The people arrive after the page, from the network: they fade in as one
+   group into the empty space above Settings. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-rail-people { animation: rail-people-enter var(--bs-duration-base) var(--bs-ease) both; }
+}
+
+@keyframes rail-people-enter {
+  from { opacity: 0; }
+}
+
+.nav-rail-people .nav-rail-items { gap: var(--bs-space-2); }
+
+.nav-rail-person,
+.nav-rail-account {
+  display: flex;
+  margin-inline: auto;
+  padding: 4px;
+  border-radius: var(--bs-radius-pill);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.nav-rail-person { position: relative; }
+
+.nav-rail-person-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--bs-canvas);
+  border-radius: 50%;
+  background: var(--bs-accent);
+}
+
+.nav-rail-all {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 0 var(--bs-space-2);
+  border-radius: var(--bs-radius-pill);
+  color: var(--bs-text-secondary);
+  font: var(--bs-text-nav);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.nav-rail-all.active { color: var(--bs-text-primary); background: var(--bs-nav-current); }
+
+@media (hover: hover) {
+  .nav-rail-person:hover,
+  .nav-rail-all:hover,
+  .nav-rail-account:hover { background: var(--bs-surface-hover); }
+}
+.nav-rail-person.active { box-shadow: 0 0 0 2px var(--bs-accent); }
+
+.nav-rail-spacer { flex: 1; min-height: var(--bs-space-4); }
+
+/* Search pill and map controls over the map */
+.search-section .search-surface {
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-border);
+  background: var(--bs-glass);
+  backdrop-filter: blur(8px);
+  color: var(--bs-text-secondary);
+}
+
+.map-screen .maplibregl-ctrl-group {
+  background: var(--bs-glass);
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-md);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* On a narrow map the sources line wraps, so it moves left of the buttons
+   instead of sliding under them. */
+.map-screen.wide .maplibregl-ctrl-bottom-right {
+  right: clamp(0px, calc((420px - (100vw - var(--shell-rail) - var(--shell-map-panel))) * 999), 76px);
+}
+
+.map-screen .maplibregl-ctrl-group button + button { border-top-color: var(--bs-border); }
+
+/* Wide: zoom and compass are one pill group in the round buttons' family,
+   36px wide, with the same edge as locate and "+". */
+.map-screen.wide .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+  border-color: var(--bs-border-strong);
+  border-radius: var(--bs-radius-pill);
+}
+.map-screen.wide .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { width: 36px; height: 36px; }
+@media (hover: hover) {
+  .map-screen .maplibregl-ctrl-group button:hover { background: var(--bs-surface-hover); }
+}
+html:not([data-theme="light"]) .map-screen .maplibregl-ctrl-icon { filter: invert(1) brightness(0.92); }
+
+/* The map sources: the same glass as the place names, a muted "i". */
+.map-screen .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  border: 1px solid var(--bs-map-label-line);
+  background-color: var(--bs-map-label);
+  color: var(--bs-on-map-label);
+}
+
+.map-screen .maplibregl-ctrl-attrib a { color: var(--bs-on-map-label); }
+
+.map-screen .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+  opacity: 0.7;
+}
+/* MapLibre's "i" is dark: turned light on the dark glass only. */
+html:not([data-map-tone="light"]) .map-screen .maplibregl-ctrl-attrib-button { filter: invert(1); }
+
+/* Search over the map on wide screens */
+.map-screen.wide .search-section {
+  top: var(--bs-space-4);
+  left: calc(var(--shell-rail) + var(--bs-space-4));
+  right: auto;
+  width: min(400px, calc(100% - var(--shell-rail) - var(--shell-panel) - 96px));
+}
+
+.map-screen.wide .search-surface { min-height: 48px; }
+
+/* Category chips over the map */
+.category-chips {
+  position: absolute;
+  z-index: 11;
+  top: 72px;
+  left: 0;
+  right: 0;
+  padding: 4px 10px;
+  display: flex;
+  gap: var(--bs-space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+
+.category-chips::-webkit-scrollbar { display: none; }
+
+/* The open dropdown covers the chips; none may peek out past its corner. */
+.map-screen.wide:has(.search-suggestion-panel) .category-chips { visibility: hidden; }
+
+.map-screen.wide .category-chips {
+  top: 68px;
+  left: calc(var(--shell-rail) + var(--bs-space-3));
+  right: calc(var(--shell-panel) + 60px);
+  padding-inline: 4px;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+/* Feed pills over the map: the shared chip look (docs/UI_GUIDELINES.md
+   "Chips, tabs and badges"), off on a dark glass surface so it reads over any
+   map, on in the accent fill. 36px pill, 44px hit area. */
+.map-pill {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-border-strong);
+  background: var(--bs-glass);
+  backdrop-filter: blur(8px);
+  color: var(--bs-text-primary);
+  font: var(--bs-text-label);
+  font-size: 14px;
+  pointer-events: auto;
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+}
+
+.map-pill::after { content: ""; position: absolute; inset: -4px 0; }
+
+@media (hover: hover) {
+  .map-pill:hover:not(.active) { background: var(--bs-surface-hover); }
+}
+
+.map-pill:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+
+.map-pill.active {
+  border-color: var(--bs-accent);
+  background: var(--bs-accent);
+  color: var(--bs-on-accent);
+}
+
+
+
+
+/* AccountMenu.tsx: the phone's account menu, the shared Menu under the
+   avatar. A deeper shadow, since it lies on the map and not on a panel. */
+.account-menu { min-width: 220px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }

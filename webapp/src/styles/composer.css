@@ -1,0 +1,398 @@
+/* Composer, see docs/UI_GUIDELINES.md: X-like compose row, pill options. */
+
+/* The gutter stays when the form starts to scroll, so nothing narrows. */
+.composer-body {
+  scrollbar-gutter: stable;
+  padding: var(--bs-space-4) var(--bs-space-4) var(--bs-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-4);
+}
+
+.composer-place { display: flex; flex-direction: column; gap: 2px; }
+
+/* One line: pin, place, then compact controls. Long names end in an ellipsis. */
+.composer-place-row {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-1);
+  min-height: 40px;
+}
+
+.composer-place-pin { display: inline-flex; flex: 0 0 auto; margin-right: var(--bs-space-1); color: var(--bs-accent); }
+.composer-place-name { flex: 1 1 auto; min-width: 0; color: var(--bs-text-primary); }
+.composer-place-row .icon-button { width: 40px; height: 40px; flex: 0 0 auto; color: var(--bs-text-secondary); }
+.composer-place-row .md-button { flex: 0 0 auto; padding: 0 var(--bs-space-2); }
+/* Phone: the name is the button that lowers the sheet to move the pin. */
+.composer-place-change {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-1);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  margin-left: calc(-1 * var(--bs-space-2));
+  padding: 0 var(--bs-space-2);
+  border-radius: var(--bs-radius-sm);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.composer-place-change .composer-place-name { flex: 0 1 auto; }
+.composer-place-edit { display: inline-flex; flex: 0 0 auto; color: var(--bs-text-secondary); }
+.composer-place-change:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+@media (hover: hover) {
+  .composer-place-change:hover { background: var(--bs-surface-hover); }
+}
+.composer-place-privacy { margin: 0; padding-left: 28px; }
+.composer-place-privacy.concealed { visibility: hidden; }
+
+.composer-place-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bs-accent) 16%, transparent);
+  color: var(--bs-accent);
+}
+
+.composer-place-icon.anonymous { background: var(--bs-surface-raised); color: var(--bs-text-secondary); }
+
+/* Phone: a bottom sheet with the feed's stops, the map stays visible above. */
+.composer-sheet.docked {
+  top: auto;
+  box-sizing: border-box;
+  padding-top: var(--bs-space-3);
+  border-radius: var(--bs-radius-sheet) var(--bs-radius-sheet) 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
+  transition: height 210ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.composer-sheet.docked.at-full { border-radius: 0; }
+/* The half stop fits the default view without scrolling. The same spacing at
+   every stop, so raising the sheet while typing only moves it, never its content. */
+.composer-sheet.docked .composer-body { gap: 10px; padding-top: var(--bs-space-2); }
+.composer-sheet.docked .caption-input { min-height: 68px; }
+.composer-sheet.docked.dragging { transition: none; }
+.composer-sheet.docked .feed-puller { z-index: 1; }
+
+.composer-peek {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--bs-space-3) var(--bs-space-4) calc(var(--bs-space-4) + env(safe-area-inset-bottom));
+}
+
+.composer-compose { display: flex; align-items: flex-start; gap: var(--bs-space-3); }
+.composer-compose-field { flex: 1; min-width: 0; }
+
+.caption-field { border-bottom: 1px solid var(--bs-border); }
+.caption-field.focused { border-bottom-color: var(--bs-accent); }
+.caption-field.error { border-bottom-color: var(--bs-danger); }
+
+.caption-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 112px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  field-sizing: content;
+  max-height: 240px;
+  background: transparent;
+  color: var(--bs-text-primary);
+  font: 400 17px/24px var(--bs-font);
+}
+
+.caption-input::placeholder { color: var(--bs-text-tertiary); }
+
+.caption-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--bs-text-tertiary);
+}
+
+.option-chip-row { display: flex; flex-wrap: wrap; gap: var(--bs-space-2); }
+
+.option-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--bs-radius-pill);
+  border: 1px solid var(--bs-border-strong);
+  color: var(--bs-text-primary);
+  transition: background var(--bs-duration-fast) var(--bs-ease);
+  /* The press scale is the answer to a touch, not Android's own highlight. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One chip anatomy, two looks: off is the outline, on is the accent fill. */
+.option-chip.active {
+  border-color: var(--bs-accent);
+  background: var(--bs-accent);
+  color: var(--bs-on-accent);
+}
+
+/* Composer chips never move or resize: a fixed height, a width set by the
+   widest text a chip can show (StableLabel), and a kept icon slot. */
+.composer-option-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 36px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 12px;
+}
+
+@media (hover: hover) {
+  .option-chip:hover:not(.active) { background: var(--bs-surface-hover); }
+}
+
+/* A tap on a chip that does not apply (anonymous is always public) brings
+   its reason line up from muted. */
+.composer-option-reason:focus { outline: none; color: var(--bs-text-primary); }
+
+.option-chip:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+
+.composer-chip-icon { display: inline-flex; margin-right: 6px; }
+/* One width rule for every chip (its widest text) and one reading order: the
+   icon and the value start together, the spare room is at the end. */
+.composer-option-chip .stable-label { text-align: start; }
+
+/* Under the chip row: the picker while one is open, errors and helper lines. */
+.composer-option-area { display: flex; flex-direction: column; gap: var(--bs-space-2); }
+.composer-option-area:empty { display: none; }
+/* The picked moments in the helper line read as values, not as help. */
+.composer-option-line .composer-option-value { color: var(--bs-text-primary); }
+
+.composer-event-old { margin: 0; color: var(--bs-text-primary); }
+
+.composer-media-preview { position: relative; }
+
+.composer-preview {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: var(--bs-radius-lg);
+  border: 1px solid var(--bs-border);
+  background: #000;
+  object-fit: cover;
+}
+
+.composer-media-remove {
+  position: absolute !important;
+  top: 8px;
+  right: 8px;
+  background: var(--surface) !important;
+}
+
+.composer-media-add { display: flex; flex-direction: column; gap: var(--bs-space-1); }
+
+/* The same 220px box as one picture's preview, so a second to fourth picture
+   changes only what is inside it. */
+.composer-pictures {
+  display: grid;
+  height: 220px;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.composer-pictures.grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+
+.composer-picture {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--bs-radius-lg);
+  border: 1px solid var(--bs-border);
+  background: #000;
+}
+.composer-pictures.grid .composer-picture,
+.composer-picture-add,
+.composer-picture-empty { border-radius: var(--bs-radius-md); }
+.composer-picture.state-refused { border-color: var(--bs-danger); box-shadow: inset 0 0 0 1px var(--bs-danger); }
+
+.composer-picture-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.composer-picture-number {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bs-radius-pill);
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+}
+
+.composer-picture .icon-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+}
+.composer-picture .icon-button:disabled { visibility: hidden; }
+/* A 48px touch target around the 32px button, without taking room. */
+.composer-picture-move .icon-button { position: relative; }
+.composer-picture .icon-button::after { content: ""; position: absolute; inset: -8px; }
+.composer-picture-remove { position: absolute !important; top: 4px; right: 4px; }
+.composer-picture-retry { position: absolute !important; top: calc(50% - 16px); left: calc(50% - 16px); }
+
+.composer-picture-move {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.composer-picture-move .icon-button { pointer-events: auto; }
+
+.composer-picture-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.composer-picture-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--bs-accent);
+  transform-origin: left center;
+  transition: transform var(--bs-duration-fast) linear;
+}
+
+.composer-picture-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 4px;
+  background: rgba(0, 0, 0, 0.66);
+  color: #fff;
+}
+.composer-picture-status.refused { background: var(--bs-danger); }
+
+.composer-picture-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px dashed var(--bs-border-strong);
+  background: transparent;
+  color: var(--bs-text-secondary);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .composer-picture-add:hover { background: var(--bs-surface-hover); }
+}
+.composer-picture-add:focus-visible { outline: var(--bs-focus-ring); outline-offset: 2px; }
+.composer-picture-empty { border: 1px dashed var(--bs-border); opacity: 0.5; }
+.composer-media-actions { display: flex; align-items: center; gap: 2px; }
+
+.composer-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: var(--bs-radius-md);
+  border: 1px solid var(--bs-danger);
+  background: color-mix(in srgb, var(--bs-danger) 12%, var(--bs-surface));
+  color: var(--bs-text-primary);
+}
+
+.composer-footer-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Why Publish is disabled, beside it: at most two lines, so the footer keeps
+   its height and the form above never moves. */
+.composer-submit-reason {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--bs-text-secondary);
+  text-align: end;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.md-button.composer-submit {
+  flex: 0 0 auto;
+  min-width: 140px;
+  margin-left: auto;
+  padding: 0 22px;
+  min-height: 44px;
+}
+
+.mention-anchor,
+.reply-composer { position: relative; }
+
+.mention-suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 264px;
+  overflow-y: auto;
+  padding: var(--bs-space-1) 0;
+  border: 1px solid var(--bs-border);
+  border-radius: var(--bs-radius-md);
+  background: var(--bs-surface-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.mention-suggestions.below { top: 100%; margin-top: var(--bs-space-1); }
+.mention-suggestions.above { bottom: 100%; margin-bottom: var(--bs-space-1); }
+
+.mention-suggestion {
+  width: 100%;
+  min-height: var(--bs-target-min);
+  padding: var(--bs-space-2) var(--bs-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-3);
+  text-align: left;
+}
+
+.mention-suggestion.highlighted { background: var(--bs-surface-hover); }
+
+@media (hover: hover) {
+  .mention-suggestion:hover { background: var(--bs-surface-hover); }
+}
+
+.mention-suggestion-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mention-suggestion-name { font: 600 15px/20px var(--bs-font); color: var(--bs-text-primary); }
+.mention-suggestion-handle { font: var(--bs-text-caption); color: var(--bs-text-secondary); }
+
+/* The picker under the row fades in where it stands; it never slides content. */
+.composer-option-area .date-time-panel { animation: composer-option-in var(--bs-duration-fast) var(--bs-ease); }
+@keyframes composer-option-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .composer-option-area .date-time-panel { animation: none; } }

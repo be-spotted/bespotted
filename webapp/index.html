@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Bespotted" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Mapa wydarzeń i ogłoszeń. Zaczynamy we Wrocławiu." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bespotted" />
+    <meta property="og:title" content="Bespotted | Wydarzenia i ogłoszenia we Wrocławiu" />
+    <meta
+      property="og:description"
+      content="Mapa wydarzeń i ogłoszeń. Zaczynamy we Wrocławiu." />
+    <meta property="og:image" content="https://app.be-spotted.org/share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bespotted" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link rel="preconnect" href="https://clerk.be-spotted.org" crossorigin />
+    <!-- early-boot -->
+    <title>Bespotted</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      html.splash-light { --background: #f9f7fc; --on-surface: #252333; }
+      html.splash-dark { --background: #20243a; --on-surface: #f0eff8; }
+      html.splash-light, html.splash-light body { background: #f9f7fc; }
+      html.splash-dark, html.splash-dark body { background: #20243a; }
+      .boot-splash { position: fixed; inset: 0; z-index: 9000; background: var(--background, #000); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 800 24px/32px system-ui, sans-serif; letter-spacing: -0.4px; color: var(--on-surface, #f4f1fa); }
+      .boot-splash[hidden] { display: none; }
+      .boot-splash span { width: 88px; height: 88px; border-radius: 21px; background: #e8e9fa url(/brand-mark.png) center / 72% no-repeat; animation: boot-breathe 1.6s ease-in-out infinite; }
+      .boot-splash i { width: 20px; height: 20px; box-sizing: border-box; border: 2px solid rgba(154, 156, 181, 0.35); border-top-color: #b39fef; border-radius: 50%; animation: boot-spin 0.9s linear infinite; }
+      html.splash-light .boot-splash i { border-color: rgba(73, 70, 87, 0.2); border-top-color: #4a18ae; }
+      .boot-stuck { display: none; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; max-width: 320px; text-align: center; font: 400 15px/20px system-ui, sans-serif; letter-spacing: 0; }
+      .boot-stuck p { margin: 0; }
+      .boot-stuck button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: #4a18ae; color: #fff; font: 600 15px/20px system-ui, sans-serif; cursor: pointer; }
+      .boot-splash[data-stuck] .boot-stuck { display: flex; }
+      .boot-splash[data-stuck] i { display: none; }
+      @keyframes boot-breathe { 50% { transform: scale(0.94); opacity: 0.82; } }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot-splash span, .boot-splash i { animation: none; } }
+    </style>
+    <script src="/boot-theme.js"></script>
+  </head>
+  <body>
+    <noscript>Bespotted potrzebuje włączonego JavaScriptu. Bespotted needs JavaScript turned on.</noscript>
+    <div id="root"></div>
+    <div id="boot-splash" class="boot-splash" role="status" aria-label="Ładowanie"><span></span>Bespotted<i></i><div class="boot-stuck"><p></p><button type="button"></button></div></div>
+    <script src="/boot-preload.js"></script>
+    <script src="/boot-watchdog.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
