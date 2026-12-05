@@ -1,30 +1,17 @@
+<img src="assets/store-icon-512x512.png" width="96" alt="Bespotted">
+
 # Bespotted
 
-![Bespotted](assets/store-feature-1024x500.png)
+Takie spotted, ale jako osobna aplikacja: bez adminów i z pinezkami na mapie. Wrzucasz pinezkę pod swoim nickiem albo anonimowo i możesz ogłosić event, szukać zgubionego itemka, ogłosić pracę albo sprzedać kanapę.
 
-Lokalna mapa ludzi z okolicy. A local map of people nearby.
+Działa na Androidzie i w przeglądarce: https://app.be-spotted.org
 
-[Otwórz aplikację](https://app.be-spotted.org) · [Licencja AGPL-3.0-only](LICENSE)
+Apka jest w `src/`, wersja na przeglądarkę w `webapp/`, backend (Rust) w `backend/`.
 
-## Co tu jest
+Kod jest tu, żeby było widać, co zrobiłem. Rozwijam go w prywatnym repo, więc PR-ów nie przyjmuję. Jak coś nie działa, napisz przez "Opinia" w aplikacji.
 
-- `src/`: aplikacja na Androida i iOS (Expo, React Native)
-- `webapp/`: aplikacja w przeglądarce (Vite, współdzieli `src/`)
-- `backend/`: API (Rust, Axum, PostgreSQL)
-- `admin/`: panel moderacji
-- `website/`: strona be-spotted.org
+Licencja: AGPL-3.0
 
-## Uruchomienie
+---
 
-```sh
-npm install && npm start          # aplikacja mobilna
-cd webapp && npm install && npm run dev   # aplikacja w przeglądarce
-```
-
-Backend potrzebuje PostgreSQL, zmienne opisuje `.env.example`.
-
-## Zmiany
-
-Kod jest publiczny do wglądu. Rozwój dzieje się w prywatnym repo, więc pull requesty nie są przyjmowane. Błąd lub pomysł? Napisz przez formularz w aplikacji.
-
-Source is published for transparency. Pull requests are not accepted.
+Like the Polish "spotted" pages, but as a separate app: no admins, posts are pins on a map, under your nick or anonymous. The code is here to show the work, pull requests are not accepted.
